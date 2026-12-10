@@ -1,0 +1,9 @@
+# Training / evaluation extras (not needed by the API image)
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.2
+onnx>=1.15
+onnxruntime>=1.17
+numpy>=1.24
+Pillow>=10
+PyYAML>=6

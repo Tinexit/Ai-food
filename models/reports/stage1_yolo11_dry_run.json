@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-10T19:30:57+0530",
+  "dry_run": true,
+  "names": [
+    "rice",
+    "egg",
+    "tomato",
+    "vegetable",
+    "roti",
+    "dal"
+  ],
+  "sources": {
+    "00_rasoi-dataset": {
+      "yaml": "D:\\intership\\AI-food\\datasets\\rasoi-dataset\\data.yaml",
+      "root": "D:\\intership\\AI-food\\datasets\\rasoi-dataset",
+      "classes": [
+        "rice",
+        "egg",
+        "tomato",
+        "vegetable",
+        "roti",
+        "dal"
+      ],
+      "splits": {
+        "train": 120,
+        "val": 30
+      },
+      "invalid_label_lines": 0,
+      "missing_labels": 0
+    }
+  },
+  "warnings": [],
+  "planned_images": {
+    "train": 120,
+    "val": 30,
+    "test": 0
+  }
+}

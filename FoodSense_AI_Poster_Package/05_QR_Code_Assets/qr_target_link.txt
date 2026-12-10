@@ -1,0 +1,5 @@
+Target Link for QR Code:
+https://drive.google.com/drive/folders/1UlcPbiRAy-Iy8jS1yKkORf4D_FiN814L?usp=sharing
+
+Description:
+Official FoodSense AI Google Drive Project Showcase containing presentation slides (.pptx), academic technical report (.pdf), poster print deliverables (A3/A4 at 300 DPI), and demonstration visuals.

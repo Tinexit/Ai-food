@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Local data and generated training outputs
+/datasets/
+/runs/
+/backend/data/
+/backend/static/
+/models/weights/*
+!/models/weights/model_metadata.json
+!/models/weights/stage1_seg.onnx
+!/models/weights/stage2_freshness.onnx
+
+# Local configuration and runtime databases
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+node_modules/
+.next/
+*.tsbuildinfo
+
+# General generated files
+*.log
+.DS_Store
+Thumbs.db

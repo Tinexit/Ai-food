@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-10T19:40:37+0530",
+  "samples": "frontend\\public\\samples",
+  "images": 24,
+  "passes": 2,
+  "warmup_pass": true,
+  "explain_mode": "none",
+  "onnx_threads": 4,
+  "max_detections": 8,
+  "stage1": {
+    "model": "active Stage 1 ONNX",
+    "ms": {
+      "median": 108.0,
+      "p95": 147.9,
+      "max": 158.7,
+      "runs": 48
+    }
+  },
+  "stage2": {
+    "model": "active Stage 2 ONNX",
+    "crops_capped_at": 8,
+    "ms": {
+      "median": 533.7,
+      "p95": 670.6,
+      "max": 693.1,
+      "runs": 48
+    }
+  },
+  "full_pipeline": {
+    "ms": {
+      "median": 665.6,
+      "p95": 923.8,
+      "max": 1254.8,
+      "runs": 48
+    },
+    "errors": 0,
+    "error_rows": []
+  },
+  "detections": {
+    "median": 12.0,
+    "p95": 12.0,
+    "max": 12.0,
+    "runs": 48
+  },
+  "note": "Bundled demo images, CPU only. Stage timings are measured in separate loops and are not additive to the full-pipeline number. This is a regression tripwire, not a phone-camera benchmark."
+}

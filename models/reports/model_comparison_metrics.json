@@ -1,0 +1,35 @@
+[
+  {
+    "model": "resnet50",
+    "test_accuracy": 0.9962962962962963,
+    "test_f1_macro": 0.9962961819809254,
+    "test_precision": 0.9963369963369964,
+    "test_recall": 0.9962962962962963,
+    "test_loss": 0.25661769288557545,
+    "training_time_seconds": 3964.755141019821,
+    "weights_path": "models/weights\\resnet50_best.pt",
+    "cm_path": "models/reports\\confusion_matrix_resnet50.png"
+  },
+  {
+    "model": "efficientnet_b0",
+    "test_accuracy": 0.9796296296296296,
+    "test_f1_macro": 0.9796239103109148,
+    "test_precision": 0.980046588557227,
+    "test_recall": 0.9796296296296297,
+    "test_loss": 0.30862763192918563,
+    "training_time_seconds": 1192.6198914051056,
+    "weights_path": "models/weights\\efficientnet_b0_best.pt",
+    "cm_path": "models/reports\\confusion_matrix_efficientnet_b0.png"
+  },
+  {
+    "model": "vit_tiny",
+    "test_accuracy": 0.9666666666666667,
+    "test_f1_macro": 0.9669085484535302,
+    "test_precision": 0.9683066361556064,
+    "test_recall": 0.9666666666666668,
+    "test_loss": 0.33912572573732447,
+    "training_time_seconds": 1273.882387638092,
+    "weights_path": "models/weights\\vit_tiny_best.pt",
+    "cm_path": "models/reports\\confusion_matrix_vit_tiny.png"
+  }
+]

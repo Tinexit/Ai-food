@@ -1,0 +1,5 @@
+# Optional: real Grad-CAM instead of the ONNX occlusion fallback.
+# Install this file only when you want PyTorch on the server.
+-r requirements.txt
+torch>=2.5.0
+torchvision>=0.20.0

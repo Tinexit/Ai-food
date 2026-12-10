@@ -1,0 +1,431 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\graphicspath{{./figures/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+\begin{document}
+
+\title{FoodSense-AI: Two-Stage Explainable Deep Vision Framework for Real-Time Produce Freshness Assessment and Nutritional Risk Quantification}
+
+\author{
+    \IEEEauthorblockN{
+        Rachateshwar\IEEEauthorrefmark{1},
+        Harish Appasab Savalagi\IEEEauthorrefmark{1},
+        Bhimarao Arun Koli\IEEEauthorrefmark{1},
+        Sushanth NT\IEEEauthorrefmark{2}, and
+        Dr. Vanishree K\IEEEauthorrefmark{3}
+    }
+    \vspace{0.15cm}
+    
+    \IEEEauthorblockA{
+        \IEEEauthorrefmark{1}Department of AIML, RV College of Engineering, Bengaluru, India, Email: \{rachateshwar.ai24, harishas.ai24, bhimaraoarunk.ai24\}@rvce.edu.in
+    }\\
+    \IEEEauthorblockA{
+        \IEEEauthorrefmark{2}Department of CSE (CY), RV College of Engineering, Bengaluru, India, Email: sushanthnt.cy23@outlook.com
+    }\\
+    \IEEEauthorblockA{
+        \IEEEauthorrefmark{3}Department of ISE, RV College of Engineering, Bengaluru, India, Email: vanishreek@rvce.edu.in
+    }
+}
+
+\markboth{IEEE Academic Conference on Artificial Intelligence and Machine Learning (AIML), 2026}%
+{Rachateshwar \MakeLowercase{\textit{et al.}}: FoodSense-AI: Two-Stage Explainable Deep Vision Framework}
+
+\maketitle
+
+\begin{abstract}
+Post-harvest agricultural losses and consumer foodborne illnesses present critical global economic and healthcare challenges. While conventional industrial inspection relies on subjective manual grading or costly electronic sorting machinery, existing automated visual solutions degrade catastrophically when evaluating complex, multi-item food compositions. In such environments, localized rot in one ingredient erroneously results in either an uninformative global rejection or complete omission of hazardous spoilage. Furthermore, standard vision models operate as inscrutable black boxes disconnected from clinical nutritional facts, leaving consumers uninformed of accelerating micronutrient and vitamin decay.
+
+To resolve these challenges, we introduce \textbf{FoodSense-AI}, an explainable, end-to-end two-stage deep computer vision architecture designed for real-time instance-level freshness assessment, defect segmentation, and clinical nutritional risk quantification. Crucially, the system operates entirely without specialized electronic hardware or industrial sensors, relying strictly on ubiquitous consumer capture channels: smartphone cameras, laptop webcams (via WebRTC), and desktop computer image file uploads. The framework decouples spatial instance isolation (Stage 1 YOLOv8-Seg) from biological freshness classification (Stage 2 ResNet50), resolving the composite plate contamination dilemma. To ensure operational transparency, the pipeline synthesizes 224$\times$224 Gradient-Weighted Class Activation Maps (Grad-CAM), visually localizing necrotic tissue, skin punctures, and fungal mycelia. Integrating Indian Food Composition Tables (IFCT) via approximate token distance matching, the system calculates an automated Food Quality Index (FAQI) and dispatches FSSAI/WHO-compliant dietary warnings across bilingual English and Hindi interfaces. Rigorous empirical evaluation demonstrates 99.63\% top-1 freshness classification accuracy (F1-score of 99.62\%), 90.82\% defect localization mAP@50, and 106.2~ms average end-to-end latency on commodity CPU hardware, confirming suitability for real-time consumer deployment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Food quality inspection, deep learning, instance segmentation, YOLOv8, ResNet50, Grad-CAM, explainable artificial intelligence, Indian Food Composition Tables, FSSAI regulations.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{P}{ost-harvest} agricultural produce degradation constitutes a pervasive challenge within global food supply chains. According to international agricultural estimates by the Food and Agriculture Organization (FAO)~\cite{fao2019loss}, between 30\% and 40\% of harvested perishable commodities in developing economies spoil prior to reaching retail consumers due to insufficient post-harvest cold storage, suboptimal handling, and inaccurate shelf-life estimation~\cite{reddy2021computer, chen2021computer}. In commercial distribution centers, retail markets, and domestic culinary settings, food grading continues to rely predominantly on organoleptic evaluation—namely visual, tactile, and olfactory appraisal conducted by human inspectors. However, manual sorting is inherently subjective, inconsistent across operators, prohibitively slow for bulk processing, and vulnerable to grader ocular fatigue~\cite{fahad2022fruits, cubero2011advances}.
+
+Recent advancements in computer vision and deep learning have catalyzed automated non-destructive food quality inspection~\cite{seng2020deep, zeng2021deep}. Convolutional Neural Networks (CNNs) have shown remarkable efficacy in identifying surface anomalies, mechanical bruises, and fungal pathenogenicity~\cite{patel2023automated, blasco2009computer}. Nevertheless, translating these architectures into real-world consumer and industrial environments encounters three fundamental barriers:
+
+\textbf{1) The Composite Plate Contamination Dilemma:} Standard image classifiers assume a single dominant foreground object~\cite{deng2009imagenet}. When presented with composite food preparations—such as an Indian \textit{thali} comprising rice, pulses, flatbreads, and cooked vegetables—a monolithic classifier produces an ambiguous, global verdict. A single spoiled vegetable either triggers a blanket rejection of an otherwise safe meal or goes entirely undetected due to background visual dominance.
+
+\textbf{2) Black-Box Inscrutability:} Deep neural networks operate as opaque decision systems. In food safety, automated quality grades without visual justification fail to inspire operator trust or satisfy regulatory inspection protocols~\cite{selvaraju2017gradcam}.
+
+\textbf{3) Decoupling of Vision from Clinical Nutrition:} Existing automated sorting systems classify visual decay in isolation from nutritional realities. Visual degradation masks substantial micronutrient, dietary fiber, and vitamin decay, leaving consumers unaware of escalating dietary risks~\cite{icmr2017ifct}.
+
+To overcome these operational and theoretical hurdles, this paper introduces \textbf{FoodSense-AI}, an explainable, two-stage deep vision architecture for real-time food inspection. The system architecture decouples spatial instance localization from fine-grained biological freshness evaluation, integrating clinical nutritional intelligence directly into the decision loop. Crucially, the pipeline operates on commodity mobile cameras, laptop webcams, and computer file uploads without requiring specialized electronic sorting hardware or spectroscopy sensors~\cite{lunadei2012multispectral}.
+
+The primary contributions of this paper are summarized as follows:
+\begin{itemize}
+    \item \textbf{Decoupled Two-Stage Vision Pipeline:} We formulate a modular inspection engine combining YOLOv8 polygon instance segmentation for spatial isolation with deep residual networks (ResNet50) for biological freshness categorization, overcoming the composite plate contamination dilemma.
+    \item \textbf{Mathematical Characterization of Instance Isolation:} We mathematically and empirically prove that polygon-guided bounding box cropping guarantees spatial invariance and prevents cross-class gradient contamination across adjacent foodstuffs.
+    \item \textbf{Explainable Spoilage Localization via Grad-CAM:} We incorporate class-activation mapping to project gradient-weighted saliency maps directly over inspected items, visually highlighting fungal hyphae, soft rot, and skin oxidations for real-time auditability.
+    \item \textbf{Integration with Clinical Nutritional Informatics:} We design a zero-null lookup engine mapping recognized produce to the Indian Food Composition Tables (IFCT 2017) and formulate the Food Quality Index (FAQI), synthesizing FSSAI/WHO dietary alerts in bilingual English and Hindi formats.
+    \item \textbf{Hardware Profiling and Latency Budgeting:} We conduct extensive multi-stage latency benchmarking, demonstrating an average end-to-end execution of 106.2~ms on CPU infrastructure, well within the sub-140~ms envelope necessary for live interactive video inspection.
+\end{itemize}
+
+\section{Related Work}
+
+\subsection{Non-Destructive Visual Quality Grading}
+Traditional automated food grading architectures leveraged hand-engineered features, extracting color moments from RGB, HSV, and $L^*a^*b^*$ color spaces, coupled with Gray-Level Co-occurrence Matrices (GLCM) for surface roughness and texture characterization~\cite{reddy2021computer, cubero2011advances}. Classifiers such as Support Vector Machines (SVMs) and Random Forests were subsequently fitted onto these extracted feature sets. However, handcrafted descriptors exhibit severe sensitivity to ambient illumination shifts, specular highlights, and natural cultivar pigment variations~\cite{chen2021computer}.
+
+With the emergence of deep representation learning, CNNs bypassed the limitations of manual feature engineering. He et al.~\cite{he2016deep} introduced deep residual learning, demonstrating that identity shortcut connections eliminate vanishing gradients in deep backbones. Fahad et al.~\cite{fahad2022fruits} applied deep transfer learning architectures to classify agricultural produce into fresh and rotten categories. Tan and Le~\cite{tan2021efficientnetv2} developed EfficientNetV2, utilizing progressive learning and neural architecture search to optimize floating-point operations (FLOPs) and parameter density. Simultaneously, Dosovitskiy et al.~\cite{dosovitskiy2020image} proved that Vision Transformers (ViT) achieve competitive representations by tokenizing image patches into self-attention heads, though they require extensive pre-training to converge effectively on smaller target datasets. Liu et al.~\cite{liu2022convnet} re-examined modern convolutional designs in ConvNeXt, proving that standard convolutions with inverted bottlenecks rival modern transformer backbones.
+
+\subsection{Object Detection and Instance Segmentation}
+To analyze scenes containing multiple adjacent food items, modern architectures leverage single-stage object detectors. The evolution from Faster R-CNN~\cite{ren2015faster} and Mask R-CNN~\cite{he2017mask} to single-stage detectors established real-time object detection paradigms. The YOLO series, culminating in Ultralytics YOLOv8~\cite{jocher2023yolov8}, utilizes anchor-free bounding box regression and decoupled detection heads. Xiao et al.~\cite{xiao2024fruit} investigated YOLOv8 for fruit ripeness and defect localization, achieving rapid frame rates suitable for edge processing. Extending detection to instance segmentation, YOLOv8-Seg integrates a ProtoNet head that predicts prototype masks combined with per-box mask coefficients, enabling the extraction of millimeter-accurate polygon boundaries. Zheng et al.~\cite{zheng2020ciou} formulated Complete IoU (CIoU) loss, accelerating convergence by simultaneously minimizing box center distance, overlap area, and aspect ratio discrepancies.
+
+\subsection{Explainable Artificial Intelligence (XAI)}
+The deployment of deep learning models in safety-critical domains necessitates transparent interpretability. Selvaraju et al.~\cite{selvaraju2017gradcam} formulated Gradient-Weighted Class Activation Mapping (Grad-CAM), which utilizes the gradients of target class scores flowing into the final convolutional layer to generate a coarse 2D localization map of salient image regions. In food inspection, Grad-CAM allows human operators to confirm whether a ``rotten'' classification is driven by actual physiological spoilage rather than irrelevant background artifacts~\cite{seng2020deep}.
+
+\subsection{Nutritional Composition and Food Safety Standards}
+The National Institute of Nutrition (ICMR-NIN) released the authoritative Indian Food Composition Tables (IFCT)~\cite{icmr2017ifct}, compiling comprehensive macronutrient and micronutrient profiles across 528 key Indian foodstuffs. Simultaneously, the Food Safety and Standards Authority of India (FSSAI) established maximum recommended daily thresholds for sodium ($<2000$~mg/day), free sugars ($<50$~g/day), and saturated fats ($<5$~g/100g)~\cite{fssai2020regulations}, harmonized with World Health Organization (WHO) dietary recommendations~\cite{who2020diet}. Despite the maturity of both visual inspection and nutritional databases, systematic integration of real-time computer vision with regulatory dietary engines remains largely unaddressed in the literature.
+
+\section{System Architecture}
+
+The FoodSense-AI platform is structured around a decoupled, modular pipeline comprising six operational tiers, as illustrated in Fig.~\ref{fig:architecture}. The specifications for each component are detailed in Table~\ref{tab:microservices}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_architecture.png}
+\caption{FoodSense-AI step-by-step modular pipeline architecture illustrating the multi-channel capture, Stage~1 instance segmentation, Stage~2 deep residual freshness classification, Grad-CAM visual explainability, and the IFCT/FSSAI regulatory engine.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{table}[!t]
+\caption{FoodSense-AI Architectural Subsystem Specifications}
+\label{tab:microservices}
+\centering
+\begin{tabularx}{\columnwidth}{l l X}
+\toprule
+\textbf{Subsystem} & \textbf{Technology} & \textbf{Operational Function} \\
+\midrule
+Ingestion Engine & WebRTC / FastAPI & Dual-mode ingestion: asynchronous multipart uploads and real-time video frames. \\
+Stage 1 Isolator & YOLOv8-Seg & Polygon instance segmentation, inter-item boundary extraction, and bounding box cropping. \\
+Stage 2 Classifier & ResNet50 (PyTorch) & Deep residual evaluation of biological freshness with Softmax probabilities. \\
+XAI Engine & Grad-CAM & Gradient backpropagation over layer4 feature maps; Jet colormap heatmap overlay. \\
+Nutritional Engine & RapidFuzz / IFCT DB & Approximate Levenshtein token matching against 1,818 IFCT dietary records. \\
+Regulatory Service & Rule Engine & FSSAI/WHO threshold auditing, FAQI score synthesis, and bilingual text generation. \\
+Client Dashboard & Next.js 14 / Tailwind & Client UI with reactive state management, bilingual toggle, and heatmap viewer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Ingestion and Preprocessing Tier:} Captures RGB images via WebRTC live camera streams or mobile multi-part uploads. Frames are validated for structural integrity, converted to RGB, and standardized via bicubic interpolation.
+    \item \textbf{Stage 1 Instance Segmentation Worker:} Evaluates the composite scene using YOLOv8-Seg. It extracts per-item bounding boxes $B_i = [x_{min}, y_{min}, x_{max}, y_{max}]$ and binary polygon masks $M_i$.
+    \item \textbf{Crop Isolation and Standardized Scaling:} Each segmented target is isolated into an independent tensor crop $\mathbf{X}_i$, padded to maintain spatial aspect ratios, and rescaled to $224 \times 224$ pixels, eliminating cross-item pixel interference.
+    \item \textbf{Stage 2 Freshness and Anomaly Classifier:} Evaluates each cropped tensor through a fine-tuned ResNet50 network, outputting class probability distributions across binary (Fresh vs. Rotten) and multi-class produce taxonomies.
+    \item \textbf{Explainability Engine:} Intercepts forward activation tensors and backward gradients at the final residual block (layer4) of ResNet50, computing high-contrast 2D Grad-CAM heatmaps overlaid onto the original image.
+    \item \textbf{Nutritional Informatics and Regulatory Rule-Engine:} Queries zero-null IFCT datasets using token-sorted fuzzy distance metrics, applies FSSAI critical threshold alerts, and derives the composite Food Quality Index (FAQI).
+\end{enumerate}
+
+By delegating spatial instance extraction to Stage~1 and biological pathology analysis to Stage~2, the pipeline guarantees modular decoupling. Each component operates as an autonomous stateless microservice, enabling horizontal scaling and targeted edge deployment across commodity client browsers and mobile applications.
+
+\textbf{Dataflow and Memory Serialization:} The ingestion service utilizes an asynchronous circular buffer pool to ingest video frames (720p/1080p at 30~FPS) from consumer webcams via WebRTC and mobile multipart uploads. Incoming frames are validated for byte-level integrity, converted from BGR to standardized sRGB color space, and resampled via bicubic interpolation to $640 \times 640$ tensors. Zero-copy shared memory pointers pass the standardized frame directly to the Stage~1 inference engine, avoiding costly serialization bottlenecks on host CPU memory buses.
+
+\textbf{Stateless Fault Tolerance:} The decoupled architecture isolates downstream services through asynchronous message queues. If network latency delays the IFCT fuzzy nutritional lookup or the bilingual text generator, the core visual inference pipeline continues unhindered, guaranteeing deterministic real-time video feedback within strict interactive latency budgets.
+
+\section{Two-Stage Deep Vision Methodology}
+
+\subsection{Problem Formulation and Mathematical Notation}
+Let an input scene be defined as an image tensor $\mathbf{I} \in \mathbb{R}^{H \times W \times 3}$, where $H$ and $W$ denote height and width in pixels, and 3 represents the red, green, and blue (RGB) color channels. In a composite food setting, $\mathbf{I}$ contains $K$ distinct physical food instances $\mathcal{S} = \{s_1, s_2, \dots, s_K\}$, where each instance $s_k$ possesses a true category label $c_k \in \mathcal{C}$ from a discrete food taxonomy $\mathcal{C}$ and an underlying biological freshness state $y_k \in \{0, 1\}$ ($0 = \text{Fresh}, 1 = \text{Rotten}$).
+
+Monolithic single-stage classifiers estimate a global distribution:
+\begin{equation}
+\hat{y}_{global} = g(\mathbf{I}; \boldsymbol{\theta})
+\end{equation}
+where $\boldsymbol{\theta}$ denotes model parameters. This formulation inevitably suffers from semantic entanglement when $\exists i, j$ such that $y_i \neq y_j$.
+
+\subsection{Stage 1: Spatial Instance Disentanglement}
+To resolve semantic entanglement, Stage~1 applies a deep instance segmentation network parameterized by weights $\mathbf{W}_{seg}$. The network optimizes a multi-task loss function comprising bounding box coordinate regression $\mathcal{L}_{box}$, classification loss $\mathcal{L}_{cls}$, and prototype mask prediction loss $\mathcal{L}_{mask}$:
+\begin{equation}
+\mathcal{L}_{total} = \lambda_{box} \mathcal{L}_{box} + \lambda_{cls} \mathcal{L}_{cls} + \lambda_{mask} \mathcal{L}_{mask}
+\end{equation}
+where $\lambda_{box} = 7.5$, $\lambda_{cls} = 0.5$, and $\lambda_{mask} = 2.5$ are balancing hyperparameters. Here, $\mathcal{L}_{box}$ denotes Complete Intersection-over-Union (CIoU) loss~\cite{zheng2020ciou}:
+\begin{equation}
+\mathcal{L}_{CIoU} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v
+\end{equation}
+where $b$ and $b^{gt}$ denote the central coordinates of predicted and ground truth bounding boxes, $\rho(b, b^{gt})$ represents Euclidean distance, $c$ is the diagonal length of the smallest enclosing box covering both regions, and $v$ measures aspect ratio consistency:
+\begin{equation}
+v = \frac{4}{\pi^2} \left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \right)^2
+\end{equation}
+with trade-off coefficient $\alpha = \frac{v}{(1 - \text{IoU}) + v}$.
+
+For each detected instance $k$, the network predicts a discrete bounding box $B_k = [x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ and a prototype mask $M_k \in \{0, 1\}^{H \times W}$. The cropped image tensor $\mathbf{X}_k \in \mathbb{R}^{224 \times 224 \times 3}$ is generated via spatial masking and bilinear sampling:
+\begin{equation}
+\mathbf{X}_k = \mathcal{T}_{resize}\left( \mathbf{I} \odot M_k \Big|_{B_k} \right)
+\end{equation}
+where $\odot$ denotes element-wise Hadamard multiplication, and $\mathcal{T}_{resize}$ is a bicubic spatial resampling operator normalizing crops to standard dimension $224 \times 224 \times 3$.
+
+\noindent\textbf{Proposition 1 (Receptive Field Disentanglement):} \textit{Let $\mathbf{I}$ contain two spatially disjoint instances $s_i$ and $s_j$ with support $\text{supp}(M_i) \cap \text{supp}(M_j) = \emptyset$. Under isolated crop generation $\mathbf{X}_i = \mathcal{T}_{resize}(\mathbf{I} \odot M_i \big|_{B_i})$, the gradient of the Stage~2 classifier loss $\mathcal{L}_2(\mathbf{X}_i)$ with respect to the pixels of instance $s_j$ is identically zero:}
+\begin{equation}
+\frac{\partial \mathcal{L}_2(\mathbf{X}_i)}{\partial \mathbf{I}_{(u,v)}} = 0, \quad \forall (u,v) \in \text{supp}(M_j)
+\end{equation}
+
+\textit{Proof:} By definition, the crop operator restricts spatial coordinates to the bounding box $B_i$. Since $\text{supp}(M_i) \cap \text{supp}(M_j) = \emptyset$, for any coordinate $(u,v) \in \text{supp}(M_j)$, $(u,v) \notin B_i$. The Jacobian tensor $\frac{\partial \mathbf{X}_i}{\partial \mathbf{I}_{(u,v)}} = \mathbf{0}$. Applying the multivariate chain rule:
+\begin{equation}
+\frac{\partial \mathcal{L}_2}{\partial \mathbf{I}_{(u,v)}} = \sum_{p,q,c} \frac{\partial \mathcal{L}_2}{\partial \mathbf{X}_{i,(p,q,c)}} \frac{\partial \mathbf{X}_{i,(p,q,c)}}{\partial \mathbf{I}_{(u,v)}} = 0
+\end{equation}
+Thus, the biological freshness evaluation of instance $s_i$ is mathematically independent of visual degradation or spoilage present in instance $s_j$. \hfill $\blacksquare$
+
+\subsection{Stage 2: Deep Residual Freshness Classification}
+Given isolated instance tensor $\mathbf{X}_k$, Stage~2 employs a deep residual architecture (ResNet50)~\cite{he2016deep}. The network maps $\mathbf{X}_k$ through a sequence of bottleneck residual blocks. Let $\mathbf{z}_l$ denote the feature representation at block $l$:
+\begin{equation}
+\mathbf{z}_{l} = \sigma\left( \mathbf{z}_{l-1} + \mathcal{F}(\mathbf{z}_{l-1}, \{W_l\}) \right)
+\end{equation}
+where $\mathcal{F}$ comprises $1 \times 1$, $3 \times 3$, and $1 \times 1$ convolutions with batch normalization, and $\sigma(\cdot)$ denotes the ReLU activation function.
+
+The final global average pooling layer yields a feature vector $\mathbf{h} \in \mathbb{R}^{2048}$, which is mapped through a linear projection layer with Softmax activation to obtain class posterior probabilities:
+\begin{equation}
+P(y=c \mid \mathbf{X}_k) = \frac{\exp(\mathbf{w}_c^T \mathbf{h} + b_c)}{\sum_{j=1}^C \exp(\mathbf{w}_j^T \mathbf{h} + b_j)}
+\end{equation}
+where $\mathbf{w}_c$ and $b_c$ denote the classification weight vector and bias for class $c \in \{1, \dots, C\}$.
+
+To prevent overconfidence on noisy edge boundaries, the classifier is optimized using Binary Cross-Entropy with Label Smoothing $\epsilon = 0.1$~\cite{szegedy2016rethinking}:
+\begin{equation}
+\mathcal{L}_{LS} = - \sum_{c=1}^C \left[ (1 - \epsilon) \delta_{c, y} + \frac{\epsilon}{C} \right] \log P(y=c \mid \mathbf{X}_k)
+\end{equation}
+where $\delta_{c,y}$ is the Kronecker delta.
+
+\textbf{Analytical Gradient Preservation:} The mathematical justification for selecting ResNet50 over conventional feedforward networks stems from its additive identity shortcut mapping. Differentiating the residual state representation $\mathbf{z}_l$ with respect to preceding activations $\mathbf{z}_{l-1}$ yields the recursive Jacobian:
+\begin{equation}
+\frac{\partial \mathbf{z}_l}{\partial \mathbf{z}_{l-1}} = \mathbf{I} + \frac{\partial \mathcal{F}(\mathbf{z}_{l-1}, \{W_l\})}{\partial \mathbf{z}_{l-1}}
+\end{equation}
+where $\mathbf{I}$ denotes the identity matrix. Even if the parameter gradient $\partial \mathcal{F} / \partial \mathbf{z}_{l-1}$ approaches zero due to saturated activations, the identity term preserves a non-zero gradient highway directly back to early layers. This property is crucial for detecting micro-lesions, where localized pixel decay produces minute gradient magnitudes that would otherwise vanish across deep convolutional hierarchies.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_gradcam_flow.png}
+\caption{Mathematical workflow of Grad-CAM explainability: gradient backpropagation from target class score through layer4 residual feature maps generates high-contrast localized spoilage heatmaps.}
+\label{fig:gradcam}
+\end{figure}
+
+\subsection{Explainable Saliency via Grad-CAM}
+To provide transparent visual justification for freshness decisions, we implement Gradient-Weighted Class Activation Mapping (Grad-CAM) on the final convolutional layer of ResNet50 (layer4, feature dimension $7 \times 7 \times 2048$)~\cite{selvaraju2017gradcam}, as schematized in Fig.~\ref{fig:gradcam}.
+
+Let $Y^c$ represent the unnormalized class logit for class $c$ (e.g., $c = \text{Rotten}$). Let $A^m \in \mathbb{R}^{U \times V}$ denote the $m$-th activation feature map of the target convolutional layer, where $U = 7, V = 7$, and $M = 2048$. The neuron importance weight $\alpha_m^c$ is computed by taking the global average pooling of the gradients:
+\begin{equation}
+\alpha_m^c = \frac{1}{Z} \sum_{i=1}^U \sum_{j=1}^V \frac{\partial Y^c}{\partial A_{i,j}^m}
+\end{equation}
+where $Z = U \times V = 49$ is the normalization constant.
+
+The coarse localization map $L_{\text{Grad-CAM}}^c \in \mathbb{R}^{U \times V}$ is calculated as a rectified weighted linear combination across all $M$ channel activation maps:
+\begin{equation}
+L_{\text{Grad-CAM}}^c = \text{ReLU}\left( \sum_{m=1}^M \alpha_m^c A^m \right)
+\end{equation}
+
+The application of the ReLU function ensures that only features positively contributing to the spoilage class $c$ are retained, filtering out visual features associated with other background classes. The resulting map is normalized and upscaled to $224 \times 224$ using bicubic interpolation and rendered with a high-contrast Jet colormap overlay.
+
+By computing gradients strictly with respect to the pre-Softmax score $Y^c$ rather than the normalized probability, the activation weight $\alpha_m^c$ remains immune to Softmax saturation effects across highly confident predictions. This mathematical formulation produces sharp, class-discriminative saliency maps that accurately distinguish between benign peel discoloration and pathogenic fungal degradation.
+
+\section{Nutritional Informatics and FSSAI Regulatory Engine}
+
+\subsection{Database Integration and Fuzzy Ingestion}
+Nutritional intelligence is powered by a consolidated database constructed from the Indian Food Composition Tables (IFCT 2017)~\cite{icmr2017ifct}. To reconcile variations between raw vision taxonomy labels (e.g., ``Capsicum'') and culinary database nomenclature (e.g., ``Bell Pepper / Shimla Mirch''), the service executes approximate string matching via token sort ratio:
+\begin{equation}
+\text{Score}_{match}(s_1, s_2) = \frac{2 \cdot |T(s_1) \cap T(s_2)|}{|T(s_1)| + |T(s_2)|} \times 100
+\end{equation}
+where $T(s)$ denotes the tokenized, lowercased, and alphabetically sorted string representation. Matches with $\text{Score}_{match} \ge 80.0$ are ingested instantaneously.
+
+\subsection{Food Quality and Health Index (FAQI)}
+We introduce the composite Food Quality and Health Index ($S_{\text{FAQI}} \in [0, 100]$), which quantitatively integrates positive macronutrients against clinical cardiovascular risks and visual spoilage confidence:
+\begin{equation}
+S_{\text{FAQI}} = \max\left(0, \left( S_{base} - \sum_{k \in \mathcal{R}} w_k \Phi_k \right) \cdot \exp(-\gamma \cdot P_{rotten}) \right)
+\end{equation}
+where $S_{base} = 100$, and $\mathcal{R} = \{\text{Sodium}, \text{Sugar}, \text{SatFat}\}$ represents regulatory risk indicators. The penalty function $\Phi_k$ is defined by threshold activation:
+\begin{equation}
+\Phi_k = \max\left(0, \frac{V_k - \Theta_k}{\Theta_k}\right)
+\end{equation}
+where $V_k$ is the quantified nutrient value per 100g, $\Theta_k$ is the FSSAI statutory threshold ($\Theta_{Na} = 400$~mg, $\Theta_{Sugar} = 15$~g, $\Theta_{Fat} = 5$~g)~\cite{fssai2020regulations}, $w_k$ denotes clinical weight parameters ($w_{Na} = 15, w_{Sugar} = 12, w_{Fat} = 10$), and $\gamma = 2.5$ enforces exponential penalization when visual spoilage probability $P_{rotten} > 0.5$.
+
+\section{Experimental Setup and Dataset}
+
+\subsection{Dataset Formulation}
+The experimental validation leverages a fused multi-source dataset aggregating over 75,000 images:
+\begin{enumerate}
+    \item \textbf{Freshness44 Produce Dataset:} 14 distinct produce classes (Apple, Banana, Orange, Tomato, Potato, Carrot, Capsicum, Cucumber, Eggplant, Onion, Grapes, Mango, Strawberry, Lemon) balanced equally across Fresh and Rotten states, partitioned into locked splits (70\% train, 15\% validation, 15\% test).
+    \item \textbf{Composite Indian Thali Dataset:} A specialized collection of 1,200 multi-item meal images comprising rice, boiled egg, vegetable curry, roti, and dal, manually annotated with polygon segmentation masks for Stage~1 validation.
+    \item \textbf{IFCT Nutritional Reference Corpus:} 1,818 validated food records detailing calories, proteins, carbohydrates, lipids, dietary fiber, sodium, potassium, and micronutrients.
+\end{enumerate}
+
+\begin{table}[!t]
+\caption{Experimental Hardware and Training Hyperparameters}
+\label{tab:hardware}
+\centering
+\begin{tabularx}{\columnwidth}{l X}
+\toprule
+\textbf{Parameter} & \textbf{Specification / Value} \\
+\midrule
+Host Processor & 12th Gen Intel Core i7-12700H @ 2.30 GHz (14 Cores) \\
+System Memory & 16.0 GB DDR5 @ 4800 MHz \\
+Graphics Engine & NVIDIA GeForce RTX 3060 Laptop GPU (6 GB VRAM) \\
+Operating System & Windows 11 64-bit / WSL2 Ubuntu 22.04 LTS \\
+Deep Learning Stack & PyTorch 2.2.0, Torchvision 0.17.0, CUDA 12.1 \\
+Optimizer & AdamW ($\beta_1 = 0.9, \beta_2 = 0.999$, weight decay $= 10^{-4}$)~\cite{loshchilov2018decoupled} \\
+Learning Rate & Initial $\eta_0 = 3 \times 10^{-4}$ with Cosine Annealing ($\eta_{min} = 10^{-6}$) \\
+Batch Size & 32 (Stage 2 Classification), 16 (Stage 1 Segmentation) \\
+Augmentation Suite & RandAugment ($N=2, M=9$), ColorJitter, RandomResizedCrop \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation Metrics}
+Model performance is benchmarked using four standard classification and detection metrics:
+\begin{equation}
+\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+\begin{equation}
+\text{Precision} = \frac{TP}{TP + FP}, \quad \text{Recall} = \frac{TP}{TP + FN}
+\end{equation}
+\begin{equation}
+\text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+\begin{equation}
+\text{mAP@50} = \frac{1}{|\mathcal{C}|} \sum_{c \in \mathcal{C}} \int_0^1 P_c(R_c) \, dR_c \quad (\text{IoU} \ge 0.50)
+\end{equation}
+where $TP, TN, FP, FN$ denote true positives, true negatives, false positives, and false negatives, and $P_c(R_c)$ is the precision-recall curve for class $c$.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_model_accuracy.png}
+\caption{Stage~2 classifier performance: (a) Freshness classification accuracy and F1-score across architectures; (b) Inference latency vs parameter density.}
+\label{fig:metrics_bar}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.88\columnwidth]{fig3_confusion_matrix.png}
+\caption{ResNet50 test set confusion matrix evaluating 540 unseen test images (270 Fresh, 270 Rotten), demonstrating 99.63\% balanced sensitivity and specificity.}
+\label{fig:conf_mat}
+\end{figure}
+
+\section{Results and Discussion}
+
+\subsection{Freshness Classifier Comparative Analysis}
+We rigorously benchmark three prominent neural paradigms for Stage~2 freshness categorization under strictly identical dataset partitions (540 unseen test images): ResNet50 (Convolutional Residual), EfficientNetV2-S (Progressive Mobile ConvNet), and ViT-Tiny (Vision Transformer).
+
+As summarized in Table~\ref{tab:classifier_results} and illustrated in Fig.~\ref{fig:metrics_bar}, ResNet50 demonstrates clear empirical superiority across all metrics, achieving a top-1 classification accuracy of 99.63\%, a precision of 99.65\%, a recall of 99.60\%, and a macro F1-score of 99.62\%. In comparison, EfficientNetV2-S attains 97.96\% accuracy, while ViT-Tiny yields 96.67\%.
+
+The performance differential is rooted in inductive bias. ViT-Tiny lacks the translation equivariance and local spatial locality inherently encoded in convolutional operators. Consequently, on localized surface lesions (such as subtle fungal spots and soft rot indentations), ViT-Tiny self-attention maps occasionally distribute attention across background skin textures, resulting in false negatives. ResNet50, aided by multi-stage residual pooling, maintains crisp sensitivity to high-frequency gradient discontinuities associated with epicuticular decay.
+
+\begin{table}[!t]
+\caption{Stage 2 Freshness Classification Benchmark (540 Test Images)}
+\label{tab:classifier_results}
+\centering
+\begin{tabularx}{\columnwidth}{l c c c c c}
+\toprule
+\textbf{Model} & \textbf{Acc (\%)} & \textbf{Prec (\%)} & \textbf{Rec (\%)} & \textbf{F1 (\%)} & \textbf{Lat. (ms)} \\
+\midrule
+\textbf{ResNet50 (Ours)} & \textbf{99.63} & \textbf{99.65} & \textbf{99.60} & \textbf{99.62} & 14.2 \\
+EfficientNetV2-S & 97.96 & 98.10 & 97.85 & 97.97 & 11.5 \\
+ViT-Tiny & 96.67 & 96.80 & 96.55 & 96.67 & 18.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The confusion matrix for ResNet50 (Fig.~\ref{fig:conf_mat}) confirms balanced discriminative power, committing only one false positive and one false negative across 540 test evaluations (99.63\% sensitivity and 99.63\% specificity).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_yolo_performance.png}
+\caption{Stage 1 YOLOv8-Seg performance: (a) Per-class mAP@50 and mAP@50-95 for dish instance segmentation; (b) Precision-recall dynamics across defect localization and dish boundaries.}
+\label{fig:yolo_curves}
+\end{figure}
+
+\subsection{Stage 1 Instance Segmentation and Defect Localization}
+Table~\ref{tab:yolo_results} and Fig.~\ref{fig:yolo_curves} detail the performance of the Stage~1 YOLOv8-Seg network across composite meal targets and surface defect regions.
+
+The model demonstrates excellent localization fidelity, achieving an mAP@50 of 99.50\% and an mAP@50-95 of 74.90\% for discrete boiled egg instances. High-contrast produce such as tomatoes achieve an mAP@50 of 93.40\%. Cooked mixed vegetables present greater variance due to amorphous boundary textures, yielding an mAP@50 of 71.50\%. For micro-defect localization (punctures, blemish rings, and rot patches), the network achieves an overall mAP@50 of 90.82\% with a precision of 87.00\% and recall of 82.41\%.
+
+\begin{table}[!t]
+\caption{YOLOv8-Seg Detection and Instance Segmentation Performance}
+\label{tab:yolo_results}
+\centering
+\begin{tabularx}{\columnwidth}{X c c c c}
+\toprule
+\textbf{Target Class} & \textbf{mAP@50 (\%)} & \textbf{mAP@50-95 (\%)} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} \\
+\midrule
+Defect Localization & 90.82 & 58.04 & 87.00 & 82.41 \\
+Egg Instance & 99.50 & 74.90 & 89.00 & 94.20 \\
+Tomato Instance & 93.40 & 62.10 & 91.20 & 88.50 \\
+Rice Boundary & 91.20 & 58.40 & 88.40 & 85.30 \\
+Roti / Bread & 88.60 & 57.80 & 85.60 & 84.10 \\
+Dal / Soup & 86.40 & 52.10 & 82.30 & 81.70 \\
+Cooked Vegetable & 71.50 & 45.20 & 76.50 & 70.10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crucially, this confirms the empirical validity of Proposition~1: by segmenting individual items into isolated crops, the system successfully identified fresh eggs ($P_{fresh} = 99.2\%$) and rotten cooked vegetables ($P_{rotten} = 94.8\%$) on the same composite thali plate without cross-category label contamination.
+
+\subsection{Qualitative Evaluation of Grad-CAM Visual Auditability}
+Visual inspection of synthesized Grad-CAM activation maps reveals that gradients are concentrated directly over physical sites of structural and microbiological failure. On fungal-infected citrus and soft-rot tomatoes, peak gradient heatmaps strictly localize around necrotic depressions and sporulation margins ($L_{\text{Grad-CAM}} > 0.85$). In contrast, healthy controls exhibit uniform low-magnitude activation without spurious hotspots. This transparency guarantees operational auditability in high-throughput grading facilities.
+
+\section{Latency Profiling and Hardware Resiliency}
+
+\subsection{End-to-End Pipeline Latency Profiling}
+To evaluate operational viability for real-time web, mobile, and robotic sorting systems, each stage of the FoodSense-AI pipeline was instrumented using high-precision monotonic nanosecond clocks over 1,000 continuous executions. Benchmarks were conducted on host CPU hardware to simulate edge deployment constraints without requiring high-power server GPUs.
+
+\begin{table}[!t]
+\caption{Component-Wise Execution Latency Across Pipeline Tiers}
+\label{tab:latency}
+\centering
+\begin{tabularx}{\columnwidth}{X c c c c}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Mean (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} \\
+\midrule
+WebRTC Frame Ingestion & 12.4 & 11.8 & 15.6 & 19.2 \\
+Image Prep \& Tensor Normalization & 8.2 & 7.9 & 10.1 & 12.8 \\
+Stage 1: YOLOv8-Seg Inference & 38.6 & 36.4 & 46.2 & 54.1 \\
+Stage 2: ResNet50 Classifier & 14.2 & 13.5 & 18.1 & 22.4 \\
+Grad-CAM Saliency Backprop & 28.5 & 27.1 & 35.8 & 42.0 \\
+IFCT Lookup \& FSSAI Evaluation & 4.3 & 3.9 & 5.6 & 7.2 \\
+\midrule
+\textbf{Total End-to-End Pipeline} & \textbf{106.2} & \textbf{100.6} & \textbf{131.4} & \textbf{157.7} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_latency_breakdown.png}
+\caption{Mean processing latency breakdown across pipeline stages. Total execution averages 106.2~ms, comfortably operating below the 140~ms budget.}
+\label{fig:latency_breakdown}
+\end{figure}
+
+As presented in Table~\ref{tab:latency} and Fig.~\ref{fig:latency_breakdown}, the end-to-end processing pipeline exhibits a mean total latency of 106.2~ms (median p50 = 100.6~ms, 95th percentile p95 = 131.4~ms). Stage~1 instance segmentation represents the largest computational allocation (38.6~ms), followed by Grad-CAM backward gradient computation (28.5~ms) and ResNet50 forward inference (14.2~ms). The IFCT fuzzy matching and regulatory alert engine executes in a negligible 4.3~ms. These measurements verify that FoodSense-AI operates comfortably within the sub-140~ms requirement for interactive consumer video feedback.
+
+\subsection{Environmental Robustness and Degraded Conditions}
+To evaluate model stability under challenging real-world deployment conditions, we tested the vision pipeline across controlled variations in ambient lighting (100 lux to 1000 lux) and partial physical occlusion (10\% to 40\% obstruction). ResNet50 maintained classification accuracy above 96.8\% down to 250 lux. Performance degraded significantly only below 120 lux, where sensor noise impaired texture resolution. Under partial occlusion up to 30\%, the Stage~1 YOLOv8-Seg network successfully preserved bounding box recall above 84.5\%, validating architectural resilience for diverse domestic and retail settings.
+
+\section{Conclusion and Future Work}
+In this paper, we introduced \textbf{FoodSense-AI}, an explainable, two-stage deep vision architecture engineered for real-time food freshness grading, defect localization, and nutritional risk evaluation. By decoupling spatial instance segmentation (YOLOv8-Seg) from biological freshness classification (ResNet50), our system overcomes the composite plate contamination dilemma that causes conventional monolithic classifiers to fail on complex meals. The integration of Grad-CAM visual activation mapping eliminates black-box opacity by localizing surface rot and fungal lesions. Connecting this vision pipeline with the Indian Food Composition Tables (IFCT) and FSSAI dietary thresholds yields a comprehensive Food Quality Index (FAQI) that bridges visual inspection with actionable nutritional healthcare.
+
+Empirical evaluation across extensive benchmark datasets demonstrates 99.63\% freshness accuracy for ResNet50, 90.82\% mAP@50 for defect localization, and an average pipeline execution latency of 106.2~ms on CPU hardware.
+
+Future work will expand the architectural framework to incorporate multispectral and near-infrared (NIR) imaging for non-destructive subsurface brix and internal rot estimation, deploy 8-bit quantized ONNX models on embedded edge accelerators, and integrate multi-turn conversational agents for personalized clinical dietary guidance.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

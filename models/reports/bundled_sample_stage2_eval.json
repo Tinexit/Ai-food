@@ -1,0 +1,310 @@
+{
+  "created_at": "2026-12-10T19:20:24+0530",
+  "model": "..\\models\\weights\\stage2_freshness.onnx",
+  "model_sha256": "88b64b6be9e39c87eea62845bb4fc46d5a359b7d5d0a6b93e994e22c78e432f9",
+  "metadata": "D:\\intership\\AI-food\\models\\weights\\model_metadata.json",
+  "manifest": "C:\\Users\\racho\\AppData\\Local\\Temp\\opencode\\samples_real_eval.csv",
+  "manifest_sha256": "656bf283f11c13cefd14577e4baaa67bdf5553c56d1e3af1c6835f32aa32394d",
+  "num_images": 24,
+  "quality_classes": [
+    "Fresh",
+    "Rotten"
+  ],
+  "produce_classes": [],
+  "temperature": 0.53,
+  "threshold": 0.65,
+  "tta": true,
+  "resize_mode": "center-crop",
+  "accuracy_with_abstention": 0.6667,
+  "forced_accuracy": 0.7083,
+  "macro_f1": 0.6846,
+  "per_class": [
+    {
+      "class": "Fresh",
+      "support": 12,
+      "precision": 0.7143,
+      "recall": 0.8333,
+      "f1": 0.7692,
+      "correct": 10
+    },
+    {
+      "class": "Rotten",
+      "support": 12,
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1": 0.6,
+      "correct": 6
+    }
+  ],
+  "confusion_matrix_with_uncertain": [
+    [
+      10,
+      2,
+      0
+    ],
+    [
+      4,
+      6,
+      2
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "confusion_matrix_note": "Rows = actual Fresh/Rotten; columns = predicted Fresh/Rotten then Uncertain. Last row is unused.",
+  "nll": 0.7428,
+  "ece_10bin": 0.1884,
+  "coverage": 0.9167,
+  "selective_accuracy": 0.7273,
+  "uncertain_count": 2,
+  "uncertain_rate": 0.0833,
+  "produce_accuracy": null,
+  "produce_labelled_rows": 0,
+  "warnings": [],
+  "rows": [
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_apple.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.8243,
+      "uncertain": false,
+      "expected_produce": "apple",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_banana.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9887,
+      "uncertain": false,
+      "expected_produce": "banana",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_bellpepper.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9852,
+      "uncertain": false,
+      "expected_produce": "bellpepper",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_bread.jpg",
+      "expected": "Fresh",
+      "predicted": "Rotten",
+      "confidence": 0.9297,
+      "uncertain": false,
+      "expected_produce": "bread",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_cucumber.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9848,
+      "uncertain": false,
+      "expected_produce": "cucumber",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_egg.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9919,
+      "uncertain": false,
+      "expected_produce": "egg",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_mango.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9937,
+      "uncertain": false,
+      "expected_produce": "mango",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_paneer.jpg",
+      "expected": "Fresh",
+      "predicted": "Rotten",
+      "confidence": 0.8951,
+      "uncertain": false,
+      "expected_produce": "paneer",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_pomegranate.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.8212,
+      "uncertain": false,
+      "expected_produce": "pomegranate",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_spinach.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.8597,
+      "uncertain": false,
+      "expected_produce": "spinach",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_strawberry.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9887,
+      "uncertain": false,
+      "expected_produce": "strawberry",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\fresh_tomato.jpg",
+      "expected": "Fresh",
+      "predicted": "Fresh",
+      "confidence": 0.9976,
+      "uncertain": false,
+      "expected_produce": "tomato",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_apple.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.939,
+      "uncertain": false,
+      "expected_produce": "apple",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_banana.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.9683,
+      "uncertain": false,
+      "expected_produce": "banana",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_bellpepper.jpg",
+      "expected": "Rotten",
+      "predicted": "Fresh",
+      "confidence": 0.9125,
+      "uncertain": false,
+      "expected_produce": "bellpepper",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_bread.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.5337,
+      "uncertain": true,
+      "expected_produce": "bread",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_cucumber.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.8492,
+      "uncertain": false,
+      "expected_produce": "cucumber",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_egg.jpg",
+      "expected": "Rotten",
+      "predicted": "Fresh",
+      "confidence": 0.9193,
+      "uncertain": false,
+      "expected_produce": "egg",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_mango.jpg",
+      "expected": "Rotten",
+      "predicted": "Fresh",
+      "confidence": 0.7423,
+      "uncertain": false,
+      "expected_produce": "mango",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_paneer.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.8309,
+      "uncertain": false,
+      "expected_produce": "paneer",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_pomegranate.jpg",
+      "expected": "Rotten",
+      "predicted": "Fresh",
+      "confidence": 0.9776,
+      "uncertain": false,
+      "expected_produce": "pomegranate",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_spinach.jpg",
+      "expected": "Rotten",
+      "predicted": "Fresh",
+      "confidence": 0.585,
+      "uncertain": true,
+      "expected_produce": "spinach",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_strawberry.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.8059,
+      "uncertain": false,
+      "expected_produce": "strawberry",
+      "predicted_produce": null,
+      "produce_confidence": null
+    },
+    {
+      "image_path": "D:\\intership\\AI-food\\frontend\\public\\samples\\rotten_tomato.jpg",
+      "expected": "Rotten",
+      "predicted": "Rotten",
+      "confidence": 0.9709,
+      "uncertain": false,
+      "expected_produce": "tomato",
+      "predicted_produce": null,
+      "produce_confidence": null
+    }
+  ],
+  "elapsed_seconds": 4.07,
+  "honesty_note": "This report measures only the rows you supplied. It is not a benchmark of all phone cameras, lighting conditions or foods."
+}

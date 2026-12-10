@@ -1,0 +1,15 @@
+<svg id="haikei-blob" viewBox="0 0 900 600" width="900" height="600" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <defs>
+    <linearGradient id="blob-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.15" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.08" />
+    </linearGradient>
+    <filter id="blur-filter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+  </defs>
+  <g filter="url(#blur-filter)">
+    <path d="M725,372Q673,444,601,481Q529,518,450,519Q371,520,300,483Q229,446,183,383Q137,320,165,248Q193,176,260,135Q327,94,409,92Q491,90,568,127Q645,164,711,232Q777,300,725,372Z" fill="url(#blob-grad)"></path>
+  </g>
+</svg>

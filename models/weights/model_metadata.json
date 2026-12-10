@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-12-10",
+  "architecture": "efficientnet_v2_s",
+  "input_shape": [1, 3, 224, 224],
+  "mean": [0.485, 0.456, 0.406],
+  "std": [0.229, 0.224, 0.225],
+  "classes": ["Fresh", "Rotten"],
+  "num_classes": 2,
+  "opset_version": 14,
+  "active_stage1_artifact": "stage1_seg.onnx",
+  "active_stage2_artifact": "stage2_freshness.onnx",
+  "stage1": {
+    "architecture": "yolov8n-seg",
+    "task": "instance_segmentation",
+    "onnx": "stage1_seg.onnx",
+    "onnx_sha256": "a440971168c5be70a1353ab1bc83ab9544bb584b0ed28068bf3c8bd6f61c4b73",
+    "input_size": 320,
+    "classes": ["rice", "egg", "tomato", "vegetable", "roti", "dal"],
+    "validation_note": "Trained on the 6-class Rasoi thali set. Per-class mask mAP@50 on the validation split: egg 0.995, vegetable 0.715, roti 0.096, dal 0.003, rice 0.000. This is not production-grade for rice/dal/roti and must be retrained on more thali images.",
+    "recommended_training_script": "models/train_stage1_yolo11.py"
+  },
+  "stage2": {
+    "architecture": "efficientnet_v2_s",
+    "task": "binary_freshness",
+    "onnx": "stage2_freshness.onnx",
+    "onnx_sha256": "88b64b6be9e39c87eea62845bb4fc46d5a359b7d5d0a6b93e994e22c78e432f9",
+    "pytorch": "stage2_freshness_best.pt",
+    "pytorch_sha256": "d19811a30cb4a580ce1be327c9d3b34c9104f61d803cf6b1ff8677be80c711c6",
+    "input_shape": [1, 3, 224, 224],
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225],
+    "classes": ["Fresh", "Rotten"],
+    "temperature": 0.53,
+    "calibration": {
+      "method": "single-parameter temperature scaling fitted on the 820-image val split",
+      "ece_10bin_before": 0.0661,
+      "ece_10bin_after": 0.0164,
+      "validation_nll_before": 0.154,
+      "validation_nll_after": 0.1207
+    },
+    "validation_metrics": {
+      "split": "datasets/processed/stage2_crops/val",
+      "num_images": 820,
+      "accuracy": 0.9634,
+      "macro_f1": 0.9634,
+      "per_class": {
+        "Fresh": {"precision": 0.9589, "recall": 0.9683, "f1": 0.9636},
+        "Rotten": {"precision": 0.968, "recall": 0.9585, "f1": 0.9632}
+      }
+    },
+    "honesty_note": "96.34% is validation accuracy on isolated produce crops, not an untouched phone-photo test set. The five sample images in frontend/public/samples are a small, unlabelled-by-source spot check and show errors on bread, paneer, bell pepper and some fruit; do not quote 96.34% as real-world accuracy."
+  },
+  "recommended_upgrade": {
+    "stage1": "yolo11s-seg at 640 px, merged Indian-food + thali data, rare-class oversampling/copy-paste",
+    "stage2": "EfficientNetV2-S multi-task head (14 produce + Fresh/Rotten), grouped splits, TTA at evaluation, temperature scaling",
+    "scripts": [
+      "models/train_stage1_yolo11.py",
+      "models/prepare_stage2_14produce.py",
+      "models/train_stage2_14produce.py",
+      "models/evaluate_real_photos.py",
+      "models/export_final_onnx.py"
+    ]
+  }
+}

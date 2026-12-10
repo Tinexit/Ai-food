@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-10T19:31:08+0530",
+  "dry_run": false,
+  "data_yaml": "C:\\Users\\racho\\AppData\\Local\\Temp\\opencode\\stage1_merge_test\\data.yaml",
+  "names": [
+    "rice",
+    "egg",
+    "tomato",
+    "vegetable",
+    "roti",
+    "dal"
+  ],
+  "num_classes": 6,
+  "sources": {
+    "00_rasoi-dataset": {
+      "yaml": "D:\\intership\\AI-food\\datasets\\rasoi-dataset\\data.yaml",
+      "root": "D:\\intership\\AI-food\\datasets\\rasoi-dataset",
+      "classes": [
+        "rice",
+        "egg",
+        "tomato",
+        "vegetable",
+        "roti",
+        "dal"
+      ],
+      "splits": {
+        "train": 120,
+        "val": 30
+      },
+      "invalid_label_lines": 0,
+      "missing_labels": 0
+    }
+  },
+  "images": {
+    "train": 120,
+    "val": 30,
+    "test": 0
+  },
+  "balanced_extra_images": 0,
+  "class_instance_counts": {
+    "train": {
+      "dal": 105,
+      "egg": 106,
+      "rice": 59,
+      "roti": 61,
+      "tomato": 108,
+      "vegetable": 103
+    },
+    "val": {
+      "dal": 25,
+      "egg": 27,
+      "rice": 10,
+      "roti": 20,
+      "tomato": 23,
+      "vegetable": 30
+    },
+    "test": {}
+  },
+  "warnings": []
+}

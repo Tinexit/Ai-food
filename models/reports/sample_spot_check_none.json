@@ -1,0 +1,2898 @@
+{
+  "samples": "frontend\\public\\samples",
+  "images": 24,
+  "explain_mode": "none",
+  "explainer_method": "none",
+  "first_item_accuracy": 0.5833,
+  "scored": 24,
+  "pipeline_errors": 0,
+  "latency_ms": {
+    "median": 716.6,
+    "p95": 876.0,
+    "max": 890.9,
+    "passes": 2
+  },
+  "results": [
+    {
+      "file": "fresh_apple.jpg",
+      "expected": "Fresh",
+      "verdict": "Caution",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9823,
+          "label_confidence": 0.87,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            582.57,
+            332.73,
+            723.98,
+            445.22
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9989,
+          "label_confidence": 0.678,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            327.24,
+            419.87,
+            665.83,
+            1008.18
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.8468,
+          "label_confidence": 0.614,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            329.42,
+            286.28,
+            683.14,
+            723.15
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9255,
+          "label_confidence": 0.387,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            660.69,
+            314.69,
+            926.56,
+            546.74
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Uncertain",
+          "confidence": 0.5108,
+          "label_confidence": 0.308,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            20.22,
+            301.86,
+            318.0,
+            471.06
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9098,
+          "label_confidence": 0.3,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            338.83,
+            329.48,
+            541.48,
+            498.26
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9927,
+          "label_confidence": 0.298,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            508.36,
+            295.75,
+            704.22,
+            456.65
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9993,
+          "label_confidence": 0.269,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            701.02,
+            312.09,
+            1003.72,
+            817.27
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 798.5
+    },
+    {
+      "file": "fresh_banana.jpg",
+      "expected": "Fresh",
+      "verdict": "Caution",
+      "matched": false,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5569,
+          "label_confidence": 0.553,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            839.31,
+            334.14,
+            1012.83,
+            501.43
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 250.6
+    },
+    {
+      "file": "fresh_bellpepper.jpg",
+      "expected": "Fresh",
+      "verdict": "Safe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9888,
+          "label_confidence": 0.975,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            256.28,
+            415.41,
+            371.78,
+            534.89
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.882,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            723.69,
+            13.62,
+            796.43,
+            446.51
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9829,
+          "label_confidence": 0.875,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            326.22,
+            255.29,
+            577.63,
+            575.85
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9822,
+          "label_confidence": 0.87,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            525.55,
+            225.93,
+            710.72,
+            555.42
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9944,
+          "label_confidence": 0.771,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            256.99,
+            264.45,
+            369.22,
+            380.7
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.743,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            723.83,
+            16.13,
+            794.93,
+            163.24
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9656,
+          "label_confidence": 0.676,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            400.42,
+            258.25,
+            515.4,
+            379.24
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9826,
+          "label_confidence": 0.551,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            286.1,
+            255.07,
+            800.0,
+            610.54
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 786.6
+    },
+    {
+      "file": "fresh_bread.jpg",
+      "expected": "Fresh",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.8547,
+          "label_confidence": 0.748,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            27.79,
+            137.85,
+            322.41,
+            526.01
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9992,
+          "label_confidence": 0.561,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            169.22,
+            486.95,
+            332.51,
+            632.94
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9996,
+          "label_confidence": 0.547,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            11.14,
+            140.55,
+            158.4,
+            270.48
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9155,
+          "label_confidence": 0.451,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            13.08,
+            478.04,
+            164.31,
+            651.13
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Uncertain",
+          "confidence": 0.5509,
+          "label_confidence": 0.363,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            245.41,
+            298.51,
+            556.62,
+            605.31
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5108,
+          "label_confidence": 0.3,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            1.71,
+            664.43,
+            176.7,
+            757.5
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9694,
+          "label_confidence": 0.3,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            6.59,
+            137.19,
+            108.27,
+            218.73
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.8925,
+          "label_confidence": 0.295,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            418.33,
+            122.38,
+            579.34,
+            227.87
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 838.3
+    },
+    {
+      "file": "fresh_cucumber.jpg",
+      "expected": "Fresh",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5523,
+          "label_confidence": 0.948,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            500.63,
+            99.84,
+            585.17,
+            264.05
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.945,
+          "label_confidence": 0.889,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            353.78,
+            97.98,
+            577.59,
+            224.2
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.8457,
+          "label_confidence": 0.862,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            724.88,
+            319.78,
+            799.15,
+            469.64
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.7331,
+          "label_confidence": 0.844,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            631.64,
+            327.02,
+            794.37,
+            499.83
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9057,
+          "label_confidence": 0.799,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            344.08,
+            548.23,
+            732.42,
+            691.72
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.991,
+          "label_confidence": 0.798,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            467.84,
+            229.08,
+            599.02,
+            369.87
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6308,
+          "label_confidence": 0.764,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            420.78,
+            100.48,
+            570.69,
+            314.79
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9766,
+          "label_confidence": 0.746,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            497.41,
+            387.36,
+            580.87,
+            471.91
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 863.6
+    },
+    {
+      "file": "fresh_egg.jpg",
+      "expected": "Fresh",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9814,
+          "label_confidence": 0.699,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            660.25,
+            308.11,
+            712.17,
+            557.47
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.6312,
+          "label_confidence": 0.666,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            529.64,
+            206.15,
+            624.71,
+            324.06
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.8885,
+          "label_confidence": 0.653,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            147.09,
+            454.97,
+            283.81,
+            647.44
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.7813,
+          "label_confidence": 0.644,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            677.73,
+            139.69,
+            797.31,
+            631.63
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9872,
+          "label_confidence": 0.559,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            176.72,
+            266.58,
+            277.27,
+            380.11
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.558,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            13.3,
+            0.0,
+            169.28,
+            89.69
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.963,
+          "label_confidence": 0.545,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            567.4,
+            522.55,
+            694.13,
+            651.28
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5401,
+          "label_confidence": 0.535,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            614.98,
+            305.65,
+            715.72,
+            662.86
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 848.7
+    },
+    {
+      "file": "fresh_mango.jpg",
+      "expected": "Fresh",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.964,
+          "label_confidence": 0.964,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            307.66,
+            193.52,
+            684.19,
+            771.0
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.75,
+          "label_confidence": 0.941,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            406.41,
+            262.44,
+            613.4,
+            475.77
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.8102,
+          "label_confidence": 0.707,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            351.27,
+            315.04,
+            568.69,
+            551.12
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9966,
+          "label_confidence": 0.56,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            0.0,
+            13.0,
+            990.28,
+            951.55
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5067,
+          "label_confidence": 0.324,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            326.01,
+            298.56,
+            471.43,
+            471.03
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.527,
+          "label_confidence": 0.303,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            4.61,
+            0.0,
+            201.39,
+            123.33
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9469,
+          "label_confidence": 0.256,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            709.54,
+            261.65,
+            963.32,
+            452.52
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 890.9
+    },
+    {
+      "file": "fresh_paneer.jpg",
+      "expected": "Fresh",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9576,
+          "label_confidence": 0.984,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            277.33,
+            216.01,
+            360.68,
+            305.98
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.8097,
+          "label_confidence": 0.655,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            247.68,
+            571.86,
+            492.84,
+            789.14
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.872,
+          "label_confidence": 0.596,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            219.85,
+            303.84,
+            309.66,
+            396.23
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.8819,
+          "label_confidence": 0.544,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            227.28,
+            294.89,
+            408.26,
+            384.97
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.738,
+          "label_confidence": 0.543,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            248.3,
+            212.46,
+            448.42,
+            373.32
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.6046,
+          "label_confidence": 0.52,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            317.82,
+            601.27,
+            693.3,
+            800.23
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.7866,
+          "label_confidence": 0.467,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            224.51,
+            558.16,
+            468.3,
+            687.35
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Uncertain",
+          "confidence": 0.5467,
+          "label_confidence": 0.388,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            146.59,
+            734.81,
+            1024.0,
+            991.9
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 795.8
+    },
+    {
+      "file": "fresh_pomegranate.jpg",
+      "expected": "Fresh",
+      "verdict": "Caution",
+      "matched": true,
+      "items": [
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.7337,
+          "label_confidence": 0.812,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            261.08,
+            194.4,
+            704.11,
+            756.46
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Uncertain",
+          "confidence": 0.549,
+          "label_confidence": 0.605,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            311.57,
+            325.9,
+            547.76,
+            609.22
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5467,
+          "label_confidence": 0.566,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            764.55,
+            297.12,
+            1002.33,
+            865.52
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Rotten",
+          "confidence": 0.6698,
+          "label_confidence": 0.549,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            298.99,
+            332.23,
+            433.13,
+            494.79
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Uncertain",
+          "confidence": 0.5592,
+          "label_confidence": 0.512,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            417.4,
+            322.34,
+            557.56,
+            501.63
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Uncertain",
+          "confidence": 0.5498,
+          "label_confidence": 0.497,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            440.17,
+            388.44,
+            552.42,
+            578.85
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6042,
+          "label_confidence": 0.464,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            795.98,
+            312.39,
+            1012.82,
+            596.65
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Rotten",
+          "confidence": 0.617,
+          "label_confidence": 0.356,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            447.76,
+            408.03,
+            681.43,
+            701.19
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 659.8
+    },
+    {
+      "file": "fresh_spinach.jpg",
+      "expected": "Fresh",
+      "verdict": "Caution",
+      "matched": false,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.6105,
+          "label_confidence": 0.996,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            680.48,
+            34.77,
+            783.65,
+            211.21
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5854,
+          "label_confidence": 0.977,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            333.77,
+            182.73,
+            482.48,
+            355.1
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9647,
+          "label_confidence": 0.973,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            415.55,
+            128.73,
+            528.91,
+            564.6
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9706,
+          "label_confidence": 0.967,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            429.32,
+            105.56,
+            627.21,
+            534.14
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9922,
+          "label_confidence": 0.966,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            523.1,
+            5.87,
+            661.39,
+            194.39
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5491,
+          "label_confidence": 0.948,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            585.49,
+            18.91,
+            774.79,
+            145.41
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.988,
+          "label_confidence": 0.936,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            438.43,
+            83.23,
+            525.34,
+            299.58
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5818,
+          "label_confidence": 0.929,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            320.03,
+            174.29,
+            415.29,
+            308.2
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 679.9
+    },
+    {
+      "file": "fresh_strawberry.jpg",
+      "expected": "Fresh",
+      "verdict": "Safe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9986,
+          "label_confidence": 0.739,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            437.17,
+            216.87,
+            650.44,
+            650.97
+          ]
+        },
+        {
+          "label": "Dal (cooked lentils)",
+          "label_localized": "दाल",
+          "quality": "Fresh",
+          "confidence": 0.9027,
+          "label_confidence": 0.721,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            13.09,
+            653.17,
+            531.47,
+            917.62
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9925,
+          "label_confidence": 0.665,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            526.97,
+            233.82,
+            662.78,
+            498.27
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.988,
+          "label_confidence": 0.598,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            461.74,
+            214.18,
+            595.01,
+            336.11
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9828,
+          "label_confidence": 0.486,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            524.56,
+            244.53,
+            771.22,
+            579.39
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9231,
+          "label_confidence": 0.479,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            689.01,
+            346.06,
+            1015.29,
+            574.14
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9401,
+          "label_confidence": 0.469,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            528.3,
+            223.01,
+            656.34,
+            344.93
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.995,
+          "label_confidence": 0.306,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            615.93,
+            329.75,
+            1024.0,
+            726.38
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 675.7
+    },
+    {
+      "file": "fresh_tomato.jpg",
+      "expected": "Fresh",
+      "verdict": "Safe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9996,
+          "label_confidence": 0.755,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            319.92,
+            233.2,
+            724.43,
+            730.3
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9954,
+          "label_confidence": 0.638,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            317.08,
+            377.19,
+            476.79,
+            567.65
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9927,
+          "label_confidence": 0.606,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            353.99,
+            458.81,
+            597.9,
+            676.63
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.992,
+          "label_confidence": 0.556,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            742.07,
+            310.25,
+            998.66,
+            855.08
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.7587,
+          "label_confidence": 0.309,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            17.27,
+            714.98,
+            303.05,
+            943.11
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9488,
+          "label_confidence": 0.297,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            299.51,
+            288.87,
+            677.56,
+            1024.0
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.9861,
+          "label_confidence": 0.264,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            422.43,
+            414.61,
+            634.78,
+            627.35
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 635.0
+    },
+    {
+      "file": "rotten_apple.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9856,
+          "label_confidence": 0.962,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            568.72,
+            257.93,
+            760.75,
+            666.8
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.7178,
+          "label_confidence": 0.938,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            488.95,
+            227.72,
+            691.42,
+            681.06
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 1.0,
+          "label_confidence": 0.933,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            233.49,
+            315.51,
+            397.45,
+            552.28
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.9912,
+          "label_confidence": 0.907,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            222.83,
+            206.59,
+            524.78,
+            805.73
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9989,
+          "label_confidence": 0.894,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            262.34,
+            257.59,
+            475.89,
+            496.08
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.624,
+          "label_confidence": 0.893,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            518.72,
+            225.14,
+            687.98,
+            387.94
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9852,
+          "label_confidence": 0.885,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            820.34,
+            256.21,
+            1015.87,
+            659.87
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9918,
+          "label_confidence": 0.791,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            318.65,
+            296.5,
+            512.5,
+            708.31
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 876.6
+    },
+    {
+      "file": "rotten_banana.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.9989,
+          "label_confidence": 0.682,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            455.73,
+            380.25,
+            822.62,
+            562.77
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9994,
+          "label_confidence": 0.441,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            135.65,
+            355.35,
+            323.71,
+            485.01
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9823,
+          "label_confidence": 0.39,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            411.19,
+            472.2,
+            825.38,
+            1024.0
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 1.0,
+          "label_confidence": 0.378,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            274.08,
+            392.03,
+            748.02,
+            596.33
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.928,
+          "label_confidence": 0.374,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            861.51,
+            255.82,
+            1014.43,
+            474.4
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 442.3
+    },
+    {
+      "file": "rotten_bellpepper.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Rotten",
+          "confidence": 0.8525,
+          "label_confidence": 0.998,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            291.63,
+            272.48,
+            522.85,
+            553.16
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5729,
+          "label_confidence": 0.65,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            119.11,
+            1.99,
+            199.96,
+            222.88
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.6111,
+          "label_confidence": 0.576,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            241.48,
+            194.47,
+            758.79,
+            649.11
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9559,
+          "label_confidence": 0.506,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            366.71,
+            65.37,
+            475.22,
+            282.28
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6123,
+          "label_confidence": 0.475,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            536.84,
+            0.0,
+            670.22,
+            466.85
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6123,
+          "label_confidence": 0.469,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            467.79,
+            0.0,
+            624.53,
+            242.78
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6072,
+          "label_confidence": 0.459,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            127.13,
+            0.9,
+            264.14,
+            158.8
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6122,
+          "label_confidence": 0.446,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            467.13,
+            0.0,
+            591.72,
+            110.85
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 777.2
+    },
+    {
+      "file": "rotten_bread.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.946,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            640.77,
+            1.53,
+            795.6,
+            164.65
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.6395,
+          "label_confidence": 0.941,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            13.54,
+            5.97,
+            161.23,
+            156.3
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9006,
+          "label_confidence": 0.84,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            183.12,
+            27.62,
+            313.06,
+            145.25
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.8772,
+          "label_confidence": 0.791,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            442.58,
+            298.96,
+            587.42,
+            430.5
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Uncertain",
+          "confidence": 0.5063,
+          "label_confidence": 0.715,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            0.0,
+            0.0,
+            182.98,
+            698.27
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.615,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            640.64,
+            67.23,
+            797.59,
+            248.52
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9957,
+          "label_confidence": 0.608,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            341.01,
+            95.32,
+            499.87,
+            235.4
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.8279,
+          "label_confidence": 0.573,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            179.95,
+            417.85,
+            326.65,
+            592.5
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 685.5
+    },
+    {
+      "file": "rotten_cucumber.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.6394,
+          "label_confidence": 0.842,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            670.77,
+            0.0,
+            791.2,
+            106.78
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9752,
+          "label_confidence": 0.778,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            134.71,
+            563.68,
+            241.42,
+            775.36
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.7749,
+          "label_confidence": 0.776,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            663.74,
+            37.57,
+            796.25,
+            506.39
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.7185,
+          "label_confidence": 0.752,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            529.48,
+            145.58,
+            647.18,
+            276.35
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.811,
+          "label_confidence": 0.694,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            10.74,
+            560.92,
+            219.78,
+            763.9
+          ]
+        },
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Fresh",
+          "confidence": 0.6675,
+          "label_confidence": 0.594,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            0.0,
+            0.0,
+            516.92,
+            637.01
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.9967,
+          "label_confidence": 0.577,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            165.89,
+            0.0,
+            262.63,
+            117.09
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Uncertain",
+          "confidence": 0.5001,
+          "label_confidence": 0.52,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            214.1,
+            649.32,
+            374.36,
+            788.09
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 707.4
+    },
+    {
+      "file": "rotten_egg.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9874,
+          "label_confidence": 0.97,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            723.52,
+            166.27,
+            791.16,
+            292.93
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5338,
+          "label_confidence": 0.938,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            732.88,
+            320.03,
+            796.51,
+            442.7
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.6491,
+          "label_confidence": 0.907,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            571.2,
+            130.29,
+            800.0,
+            296.44
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5463,
+          "label_confidence": 0.896,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            574.96,
+            141.87,
+            680.8,
+            288.01
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.8323,
+          "label_confidence": 0.878,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            547.97,
+            283.28,
+            800.0,
+            445.56
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.7057,
+          "label_confidence": 0.845,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            684.96,
+            168.79,
+            795.02,
+            442.74
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.8416,
+          "label_confidence": 0.833,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            569.79,
+            292.33,
+            677.27,
+            438.63
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.9539,
+          "label_confidence": 0.785,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            416.62,
+            311.17,
+            535.94,
+            447.66
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 662.2
+    },
+    {
+      "file": "rotten_mango.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Tomato",
+          "label_localized": "टमाटर",
+          "quality": "Uncertain",
+          "confidence": 0.5413,
+          "label_confidence": 0.5,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            2.41,
+            96.1,
+            245.64,
+            544.08
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.6874,
+          "label_confidence": 0.479,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            526.81,
+            422.7,
+            624.43,
+            517.44
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9775,
+          "label_confidence": 0.474,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            224.04,
+            282.33,
+            533.56,
+            432.42
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5483,
+          "label_confidence": 0.429,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            607.86,
+            106.41,
+            787.78,
+            231.8
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.6033,
+          "label_confidence": 0.352,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            604.58,
+            163.48,
+            781.64,
+            270.86
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9561,
+          "label_confidence": 0.284,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            14.78,
+            303.79,
+            182.54,
+            400.11
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 593.3
+    },
+    {
+      "file": "rotten_paneer.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.999,
+          "label_confidence": 0.979,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            217.18,
+            362.81,
+            305.66,
+            482.13
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.7852,
+          "label_confidence": 0.917,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            453.71,
+            477.58,
+            837.59,
+            809.8
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.7651,
+          "label_confidence": 0.816,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            0.0,
+            438.73,
+            834.57,
+            939.57
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9989,
+          "label_confidence": 0.628,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            315.72,
+            217.92,
+            446.23,
+            319.99
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9997,
+          "label_confidence": 0.578,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            703.51,
+            346.13,
+            823.85,
+            482.68
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9869,
+          "label_confidence": 0.557,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            231.46,
+            355.03,
+            456.36,
+            469.57
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.6563,
+          "label_confidence": 0.538,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            834.28,
+            294.78,
+            1014.23,
+            427.63
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.639,
+          "label_confidence": 0.521,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            392.9,
+            300.49,
+            823.58,
+            943.53
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 712.8
+    },
+    {
+      "file": "rotten_pomegranate.jpg",
+      "expected": "Rotten",
+      "verdict": "Safe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9525,
+          "label_confidence": 0.963,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            457.88,
+            160.59,
+            601.21,
+            313.22
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9991,
+          "label_confidence": 0.962,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            358.04,
+            170.41,
+            593.01,
+            528.86
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9857,
+          "label_confidence": 0.946,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            342.6,
+            218.23,
+            512.04,
+            670.12
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.8904,
+          "label_confidence": 0.808,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            488.55,
+            189.66,
+            633.61,
+            386.87
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9998,
+          "label_confidence": 0.75,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            369.04,
+            129.57,
+            508.08,
+            282.71
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9749,
+          "label_confidence": 0.732,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            422.34,
+            133.22,
+            547.51,
+            238.39
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9476,
+          "label_confidence": 0.729,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            175.9,
+            219.79,
+            309.48,
+            344.75
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9401,
+          "label_confidence": 0.681,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            326.66,
+            361.17,
+            467.12,
+            624.11
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 815.1
+    },
+    {
+      "file": "rotten_spinach.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": false,
+      "items": [
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Fresh",
+          "confidence": 0.7758,
+          "label_confidence": 0.977,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            414.9,
+            593.09,
+            534.85,
+            749.4
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.6403,
+          "label_confidence": 0.928,
+          "label_source": "segmentation",
+          "grade": "B",
+          "bbox": [
+            3.96,
+            10.07,
+            119.94,
+            157.24
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9875,
+          "label_confidence": 0.865,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            332.24,
+            0.0,
+            429.69,
+            80.7
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Fresh",
+          "confidence": 0.9095,
+          "label_confidence": 0.855,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            501.32,
+            2.6,
+            647.28,
+            171.88
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Fresh",
+          "confidence": 0.9992,
+          "label_confidence": 0.847,
+          "label_source": "segmentation",
+          "grade": "A",
+          "bbox": [
+            422.86,
+            320.06,
+            612.16,
+            482.18
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.7705,
+          "label_confidence": 0.816,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            172.11,
+            0.0,
+            315.45,
+            112.71
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5147,
+          "label_confidence": 0.801,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            667.98,
+            2.45,
+            791.76,
+            157.16
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5097,
+          "label_confidence": 0.793,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            667.07,
+            13.75,
+            796.01,
+            464.92
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 720.4
+    },
+    {
+      "file": "rotten_strawberry.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.6676,
+          "label_confidence": 0.707,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            759.3,
+            296.14,
+            1003.56,
+            771.72
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9192,
+          "label_confidence": 0.528,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            320.44,
+            609.37,
+            664.77,
+            1013.98
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5297,
+          "label_confidence": 0.511,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            789.04,
+            306.32,
+            1012.92,
+            511.04
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9933,
+          "label_confidence": 0.382,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            283.65,
+            405.91,
+            510.52,
+            651.95
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.999,
+          "label_confidence": 0.27,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            540.01,
+            182.45,
+            718.56,
+            361.5
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Uncertain",
+          "confidence": 0.5514,
+          "label_confidence": 0.259,
+          "label_source": "segmentation",
+          "grade": "?",
+          "bbox": [
+            779.45,
+            401.72,
+            1013.36,
+            624.03
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 639.6
+    },
+    {
+      "file": "rotten_tomato.jpg",
+      "expected": "Rotten",
+      "verdict": "Unsafe",
+      "matched": true,
+      "items": [
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9984,
+          "label_confidence": 0.963,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            378.38,
+            561.28,
+            744.5,
+            1006.12
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.8802,
+          "label_confidence": 0.886,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            0.0,
+            667.61,
+            747.16,
+            1024.0
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9996,
+          "label_confidence": 0.868,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            0.0,
+            462.49,
+            1024.0,
+            1015.66
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.7295,
+          "label_confidence": 0.864,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            837.78,
+            300.94,
+            1017.28,
+            609.63
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9821,
+          "label_confidence": 0.851,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            820.37,
+            207.93,
+            1017.53,
+            433.01
+          ]
+        },
+        {
+          "label": "Egg",
+          "label_localized": "अंडा",
+          "quality": "Rotten",
+          "confidence": 0.9998,
+          "label_confidence": 0.8,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            412.1,
+            445.74,
+            778.31,
+            840.31
+          ]
+        },
+        {
+          "label": "Mixed vegetable (sabzi)",
+          "label_localized": "मिश्रित सब्जी",
+          "quality": "Rotten",
+          "confidence": 0.9949,
+          "label_confidence": 0.705,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            727.57,
+            171.86,
+            998.33,
+            375.94
+          ]
+        },
+        {
+          "label": "Roti / chapati",
+          "label_localized": "रोटी",
+          "quality": "Rotten",
+          "confidence": 0.9974,
+          "label_confidence": 0.571,
+          "label_source": "segmentation",
+          "grade": "C",
+          "bbox": [
+            203.15,
+            296.95,
+            345.06,
+            665.55
+          ]
+        }
+      ],
+      "has_heatmap": false,
+      "processing_ms": 876.0
+    }
+  ],
+  "warning": "Bundled demo images with filename labels, not real phone photos. Do not quote this as real-world accuracy."
+}
