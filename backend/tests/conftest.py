@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 import sys
-import tempfile
+import secrets
 from pathlib import Path
 
 import pytest
@@ -12,11 +12,8 @@ BACKEND = ROOT / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
-_TMP = Path(tempfile.mkdtemp(prefix="foodsense-tests-"))
-os.environ["DB_PATH"] = str(_TMP / "test.db")
-os.environ["STATIC_DIR"] = str(_TMP / "static")
+os.environ["INFERENCE_SECRET"] = secrets.token_urlsafe(32)
 os.environ["MODELS_DIR"] = str(ROOT / "models" / "weights")
-os.environ["JWT_SECRET"] = "test-secret-only"
 os.environ["EXPLAIN_MODE"] = "none"
 os.environ["ONNX_THREADS"] = "1"
 
@@ -28,6 +25,7 @@ def client():
     from main import app
 
     with TestClient(app) as test_client:
+        test_client.headers["authorization"] = "Bearer " + os.environ["INFERENCE_SECRET"]
         yield test_client
 
 

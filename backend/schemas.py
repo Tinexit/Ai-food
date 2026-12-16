@@ -146,51 +146,6 @@ class ErrorResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 
-class SignupRequest(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=8, max_length=128)
-    default_age_group: AgeGroup = "Adult"
-    dietary_preference: str = "None"
-
-
-class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=1, max_length=128)
-
-
-class ProfileUpdateRequest(BaseModel):
-    default_age_group: AgeGroup | None = None
-    dietary_preference: str | None = Field(default=None, max_length=32)
-
-
-class UserProfile(BaseModel):
-    id: int
-    email: str
-    default_age_group: AgeGroup
-    dietary_preference: str
-    created_at: str | None = None
-
-
-class AuthResponse(BaseModel):
-    access_token: str
-    token_type: str = "bearer"
-    user: UserProfile
-
-
-class ScanHistoryItem(BaseModel):
-    id: int
-    user_id: int | None = None
-    image_url: str | None = None
-    food_name: str
-    target_age_group: str
-    quality_result: str
-    quality_score: float
-    calories: float
-    portion_multiplier: float = 1.0
-    timestamp: str
-    details_json: str | None = None
-
-
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     app_version: str

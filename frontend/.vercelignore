@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+test-results
+playwright-report
+slides.html
+render_presentation_pdf.js
+capture_all_screens.js
+tests
+scripts

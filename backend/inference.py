@@ -100,6 +100,7 @@ class Detection:
     confidence: float
     bbox: list[float]
     polygon: list[list[float]]
+    alternatives: tuple[str, ...] = ()
 
 
 @dataclass
@@ -280,6 +281,10 @@ class Stage1Segmenter:
                     confidence=float(confidences[keep][idx]),
                     bbox=orig_box,
                     polygon=polygon,
+                    alternatives=tuple(
+                        self.names[j] for j in class_scores[keep[idx]].argsort()[::-1][1:3]
+                        if class_scores[keep[idx], j] >= 0.01
+                    ),
                 )
             )
         return detections
@@ -565,6 +570,7 @@ class ModelRegistry:
 
 
 class FoodInspectionPipeline:
+    """Frozen research protocol for models/benchmark and spot checks only."""
     def __init__(self, registry: ModelRegistry) -> None:
         self.registry = registry
         self.settings = registry.settings
@@ -890,10 +896,10 @@ class FoodInspectionPipeline:
             )
         else:
             summary_en = (
-                f"Safe to eat: all {count} detected items look fresh and within the screening limits."
+                f"No visible spoilage detected."
             )
             summary_hi = (
-                f"खाने के लिए सुरक्षित: पहचाने गए सभी {count} खाद्य पदार्थ ताज़ा और सीमा के भीतर दिख रहे हैं।"
+                f"खराब होने के संकेत नहीं दिखे।"
             )
         return verdict, summary_en, summary_hi
 
@@ -911,17 +917,17 @@ class FoodInspectionPipeline:
                 return "यह थाली सुरक्षित नहीं है। खराब दिखने वाला भोजन फेंक दें।"
             if verdict == "Caution":
                 return "कुछ चीजें साफ नहीं हैं। बेहतर फोटो लें या मात्रा कम रखें।"
-            return "थाली ताज़ा और सुरक्षित दिख रही है।"
+            return "खराब होने के संकेत नहीं दिखे।"
         if verdict == "Unsafe":
             return "This plate is not safe. Throw away the spoiled item."
         if verdict == "Caution":
             return "Some items need a closer look. Retake the photo or keep the portion small."
-        return "The plate looks fresh and safe."
+        return "No visible spoilage detected."
 
     @staticmethod
     def _quality_label(quality_class: str, lang: LanguageCode) -> str:
         labels = {
-            "Fresh": ("Fresh (safe)", "ताज़ा (सुरक्षित)"),
+            "Fresh": ("No visible spoilage detected", "खराब होने के संकेत नहीं दिखे"),
             "Rotten": ("Rotten (do not eat)", "खराब (न खाएं)"),
             "Uncertain": ("Needs a clearer photo", "स्पष्ट फोटो चाहिए"),
         }

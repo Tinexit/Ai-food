@@ -29,9 +29,11 @@ def load_image(raw: bytes, max_side: int = 1600) -> Image.Image:
     """Decode, auto-rotate using EXIF, convert to RGB and cap the long side."""
     try:
         with Image.open(io.BytesIO(raw)) as opened:
+            if opened.width * opened.height > 16_000_000 or getattr(opened, 'n_frames', 1) != 1:
+                raise ImageDecodeError('Choose a single photo below 16 megapixels.')
             opened.load()
             image = ImageOps.exif_transpose(opened).convert("RGB")
-    except (UnidentifiedImageError, OSError, ValueError) as exc:
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError, ValueError) as exc:
         raise ImageDecodeError("The uploaded file is not a readable image.") from exc
 
     if max(image.size) > max_side:

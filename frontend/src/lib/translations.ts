@@ -280,7 +280,7 @@ export const translations: Record<Language, TranslationBundle> = {
     backendOnline: "API connected",
     backendDegraded: "API running without a model",
 
-    verdictSafe: "Safe to eat",
+    verdictSafe: "No visible spoilage detected",
     verdictCaution: "Check before eating",
     verdictUnsafe: "Do not eat",
     verdictLabel: "Plate verdict",
@@ -291,7 +291,8 @@ export const translations: Record<Language, TranslationBundle> = {
     ageTarget: "Graded for",
     processedIn: "Processed in",
     modelPipeline: "YOLOv8-seg → EfficientNetV2-S → IFCT / FSSAI",
-    wholeImageFallback: "No separate dish was found — the whole photo was checked.",
+    wholeImageFallback:
+      "No separate dish was found — the whole photo was checked.",
     labelScopeTitle: "Model label scope",
     labelScopeBody:
       "The current Stage 1 demo model only knows these classes. A dish outside this list may be mislabelled; freshness scoring still runs on the detected crop.",
@@ -349,8 +350,10 @@ export const translations: Record<Language, TranslationBundle> = {
     healthReview: "Review",
     healthAvoid: "Avoid",
     ageContextChild: "Child limits apply: lower sugar and sodium thresholds.",
-    ageContextAdult: "Adult limits apply: standard FSSAI/WHO screening thresholds.",
-    ageContextElderly: "Elderly limits apply: stricter sodium and a protein check.",
+    ageContextAdult:
+      "Adult limits apply: standard FSSAI/WHO screening thresholds.",
+    ageContextElderly:
+      "Elderly limits apply: stricter sodium and a protein check.",
 
     reanalyzeTitle: "Age group changed",
     reanalyzeBody:
@@ -395,11 +398,9 @@ export const translations: Record<Language, TranslationBundle> = {
     cameraInsecureBody:
       "Browsers only allow the camera on HTTPS or localhost. Open the app over HTTPS or on localhost.",
     cameraNotFoundTitle: "No camera found",
-    cameraNotFoundBody:
-      "Connect a camera or use the photo picker instead.",
+    cameraNotFoundBody: "Connect a camera or use the photo picker instead.",
     cameraBusyTitle: "Camera is busy",
-    cameraBusyBody:
-      "Another app may be using the camera. Close it and retry.",
+    cameraBusyBody: "Another app may be using the camera. Close it and retry.",
     cameraTimeoutTitle: "Camera did not start",
     cameraTimeoutBody:
       "The camera took too long to respond. Allow camera access, close other camera apps, then retry — or use the photo picker instead.",
@@ -499,7 +500,7 @@ export const translations: Record<Language, TranslationBundle> = {
     backendOnline: "API जुड़ा है",
     backendDegraded: "API चालू है लेकिन मॉडल नहीं",
 
-    verdictSafe: "खाने के लिए सुरक्षित",
+    verdictSafe: "खराब होने के संकेत नहीं दिखे",
     verdictCaution: "खाने से पहले जांचें",
     verdictUnsafe: "न खाएं",
     verdictLabel: "थाली का निर्णय",
@@ -614,8 +615,7 @@ export const translations: Record<Language, TranslationBundle> = {
     cameraInsecureBody:
       "ब्राउज़र केवल HTTPS या localhost पर कैमरा देते हैं। ऐप को HTTPS या localhost पर खोलें।",
     cameraNotFoundTitle: "कोई कैमरा नहीं मिला",
-    cameraNotFoundBody:
-      "कैमरा जोड़ें या फोटो चुनने का विकल्प इस्तेमाल करें।",
+    cameraNotFoundBody: "कैमरा जोड़ें या फोटो चुनने का विकल्प इस्तेमाल करें।",
     cameraBusyTitle: "कैमरा व्यस्त है",
     cameraBusyBody:
       "कोई अन्य ऐप कैमरा इस्तेमाल कर रहा हो सकता है। उसे बंद करें और दोबारा कोशिश करें।",

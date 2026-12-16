@@ -79,7 +79,7 @@ class TorchGradCAM:
 
         try:
             checkpoint = torch.load(
-                checkpoint_path, map_location="cpu", weights_only=False
+                checkpoint_path, map_location="cpu", weights_only=True
             )
             state = checkpoint.get("state_dict", checkpoint)
             classes = checkpoint.get("classes", ["Fresh", "Rotten"])

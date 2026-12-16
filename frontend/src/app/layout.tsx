@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/pixelify-sans";
 import "./globals.css";
-import { AuthProvider } from "@/context/AuthContext";
-
+import { Shell } from "@/components/Shell";
 export const metadata: Metadata = {
-  title: "NutriLens AI — Smart Food Quality & Nutrition Inspector",
+  title: "NutriLens AI · Snap. Understand. Eat Better.",
   description:
-    "Next-generation two-stage computer vision platform for food freshness inspection, Grad-CAM activation heatmaps, and personalized demographic health risk analysis.",
+    "Review meals, inspect produce and build a food diary with Nori.",
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-white min-h-screen flex flex-col">
-        <AuthProvider>{children}</AuthProvider>
+    <html lang="en">
+      <body>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

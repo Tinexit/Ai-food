@@ -1,26 +1,19 @@
-FROM node:20-alpine AS deps
+FROM node:24-bookworm-slim AS builder
 WORKDIR /app
-COPY frontend/package.json ./
-RUN npm install
-
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY frontend/package*.json ./
+RUN npm ci
 COPY frontend/ ./
-ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build
-
-FROM node:20-alpine AS runner
+ARG NEXT_PUBLIC_SUPABASE_URL
+ARG NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+ARG NEXT_PUBLIC_GOOGLE_ENABLED=false
+ARG NEXT_PUBLIC_PHONE_ENABLED=false
+ARG NEXT_PUBLIC_VISION_ENABLED=false
+RUN npm run build && npm prune --omit=dev
+FROM node:24-bookworm-slim
 WORKDIR /app
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
+COPY --from=builder --chown=node:node /app ./
+USER node
 EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
-CMD ["node", "server.js"]
+CMD ["npm","run","start"]

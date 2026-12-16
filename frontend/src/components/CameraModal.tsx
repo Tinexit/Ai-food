@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -12,23 +13,18 @@ import {
   ShieldAlert,
   X,
 } from "lucide-react";
-import { Language, translations } from "@/lib/translations";
+import { translations } from "@/lib/translations";
 
 interface CameraModalProps {
   isOpen: boolean;
   onClose: () => void;
   onCapture: (blob: Blob) => void;
-  language: Language;
+  language: "hi" | "kn" | "en";
 }
 
 type CameraState = "starting" | "live" | "captured" | "error";
 type CameraError =
-  | "permission"
-  | "insecure"
-  | "notfound"
-  | "busy"
-  | "timeout"
-  | "unsupported";
+  "permission" | "insecure" | "notfound" | "busy" | "timeout" | "unsupported";
 
 export function CameraModal({
   isOpen,
@@ -36,7 +32,34 @@ export function CameraModal({
   onCapture,
   language,
 }: CameraModalProps) {
-  const t = translations[language];
+  const t =
+    language === "kn"
+      ? {
+          cameraTitle: "ಕ್ಯಾಮೆರಾ",
+          cameraStarting: "ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…",
+          cameraPermissionTitle: "ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ",
+          cameraPermissionBody: "ಕ್ಯಾಮೆರಾ ಪ್ರವೇಶಕ್ಕೆ ಅನುಮತಿಸಿ.",
+          cameraInsecureTitle: "ಸುರಕ್ಷಿತ ಸಂಪರ್ಕ ಬಳಸಿ",
+          cameraInsecureBody: "HTTPS ಅಗತ್ಯ.",
+          cameraNotFoundTitle: "ಕ್ಯಾಮೆರಾ ಸಿಗಲಿಲ್ಲ",
+          cameraNotFoundBody: "ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+          cameraBusyTitle: "ಕ್ಯಾಮೆರಾ ಬಳಕೆಯಲ್ಲಿದೆ",
+          cameraBusyBody: "ಇತರ ಅಪ್ಲಿಕೇಶನ್ ಮುಚ್ಚಿ.",
+          cameraTimeoutTitle: "ಸಮಯ ಮೀರಿದೆ",
+          cameraTimeoutBody: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+          cameraRetry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+          cameraFlip: "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
+          cameraCapture: "ಚಿತ್ರ ತೆಗೆಯಿರಿ",
+          cameraUse: "ಬಳಸಿ",
+          cameraRetake: "ಮತ್ತೆ ತೆಗೆಯಿರಿ",
+          cameraFraming: "ತಟ್ಟೆಯನ್ನು ಮಧ್ಯದಲ್ಲಿಡಿ",
+          cameraTipsTitle: "ಸಲಹೆಗಳು",
+          cameraTip1: "ಬೆಳಕು ಬಳಸಿ",
+          cameraTip2: "ಸ್ಥಿರವಾಗಿಡಿ",
+          cameraTip3: "ಹತ್ತಿರ ತನ್ನಿ",
+          close: "ಮುಚ್ಚಿ",
+        }
+      : translations[language];
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const capturedUrlRef = useRef<string | null>(null);
@@ -47,7 +70,7 @@ export function CameraModal({
   const [state, setState] = useState<CameraState>("starting");
   const [errorCode, setErrorCode] = useState<CameraError | null>(null);
   const [facingMode, setFacingMode] = useState<"user" | "environment">(
-    "environment"
+    "environment",
   );
   const [capturedBlob, setCapturedBlob] = useState<Blob | null>(null);
   const [capturedUrl, setCapturedUrl] = useState<string | null>(null);
@@ -90,7 +113,7 @@ export function CameraModal({
       setErrorCode(
         typeof window !== "undefined" && !window.isSecureContext
           ? "insecure"
-          : "unsupported"
+          : "unsupported",
       );
       setState("error");
       return;
@@ -159,15 +182,9 @@ export function CameraModal({
       const name = error instanceof DOMException ? error.name : "";
       if (name === "NotAllowedError" || name === "SecurityError") {
         setErrorCode("permission");
-      } else if (
-        name === "NotFoundError" ||
-        name === "DevicesNotFoundError"
-      ) {
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
         setErrorCode("notfound");
-      } else if (
-        name === "NotReadableError" ||
-        name === "TrackStartError"
-      ) {
+      } else if (name === "NotReadableError" || name === "TrackStartError") {
         setErrorCode("busy");
       } else {
         setErrorCode("unsupported");
@@ -181,36 +198,51 @@ export function CameraModal({
       attemptRef.current += 1;
       stopStream();
       clearStartTimer();
-      clearCaptured();
-      return;
+      const frame = requestAnimationFrame(clearCaptured);
+      return () => cancelAnimationFrame(frame);
     }
-    void startCamera();
+    const frame = requestAnimationFrame(() => void startCamera());
     return () => {
+      cancelAnimationFrame(frame);
       stopStream();
       clearStartTimer();
       attemptRef.current += 1;
     };
-  }, [
-    isOpen,
-    startCamera,
-    stopStream,
-    clearCaptured,
-    clearStartTimer,
-  ]);
+  }, [isOpen, startCamera, stopStream, clearCaptured, clearStartTimer]);
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const dialog = dialogRef.current;
+      const buttons = dialog?.querySelectorAll<HTMLButtonElement>(
+        "button:not(:disabled)",
+      );
+      if (!buttons?.length) return;
+      const first = buttons[0],
+        last = buttons[buttons.length - 1];
+      if (
+        event.shiftKey &&
+        [dialog, first].includes(document.activeElement as HTMLButtonElement)
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
     dialogRef.current?.focus();
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -236,7 +268,7 @@ export function CameraModal({
         setState("captured");
       },
       "image/jpeg",
-      0.92
+      0.92,
     );
   };
 
@@ -251,10 +283,7 @@ export function CameraModal({
     void startCamera();
   };
 
-  const errorCopy: Record<
-    CameraError,
-    { title: string; body: string }
-  > = {
+  const errorCopy: Record<CameraError, { title: string; body: string }> = {
     permission: {
       title: t.cameraPermissionTitle,
       body: t.cameraPermissionBody,
@@ -302,7 +331,11 @@ export function CameraModal({
           <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={() => setFacingMode((value) => (value === "user" ? "environment" : "user"))}
+              onClick={() =>
+                setFacingMode((value) =>
+                  value === "user" ? "environment" : "user",
+                )
+              }
               aria-label={t.cameraFlip}
               title={t.cameraFlip}
               className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
@@ -332,7 +365,9 @@ export function CameraModal({
           />
 
           {state === "captured" && capturedUrl && (
-            <img
+            <Image
+              fill
+              unoptimized
               src={capturedUrl}
               alt={t.cameraTitle}
               className="absolute inset-0 h-full w-full object-contain"

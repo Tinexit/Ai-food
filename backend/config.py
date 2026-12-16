@@ -104,43 +104,6 @@ class Settings:
         default_factory=lambda: _env_float("BRIGHT_REJECT_THRESHOLD", 245.0)
     )
 
-    # Persistence ---------------------------------------------------------
-    db_path: Path = field(
-        default_factory=lambda: Path(
-            os.getenv("DB_PATH", str(BACKEND_DIR / "data" / "foodsense.db"))
-        )
-    )
-    static_dir: Path = field(
-        default_factory=lambda: Path(
-            os.getenv("STATIC_DIR", str(BACKEND_DIR / "static"))
-        )
-    )
-    public_base_url: str = field(
-        default_factory=lambda: os.getenv("PUBLIC_BASE_URL", "http://127.0.0.1:8000")
-    )
-
-    # Auth ----------------------------------------------------------------
-    jwt_secret: str = field(
-        default_factory=lambda: os.getenv(
-            "JWT_SECRET", "dev-only-change-me-foodsense-2026"
-        )
-    )
-    jwt_algorithm: str = "HS256"
-    jwt_expire_minutes: int = field(
-        default_factory=lambda: _env_int("JWT_EXPIRE_MINUTES", 60 * 24 * 7)
-    )
-
-    # HTTP ----------------------------------------------------------------
-    cors_origins: tuple[str, ...] = field(
-        default_factory=lambda: tuple(
-            origin.strip()
-            for origin in os.getenv(
-                "CORS_ORIGINS",
-                "http://localhost:3000,http://127.0.0.1:3000",
-            ).split(",")
-            if origin.strip()
-        )
-    )
     log_level: str = field(
         default_factory=lambda: os.getenv("LOG_LEVEL", "INFO").upper()
     )
