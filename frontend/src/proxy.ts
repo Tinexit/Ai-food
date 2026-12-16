@@ -4,6 +4,18 @@ import { url, key } from "@/lib/client";
 export async function proxy(req: NextRequest) {
   let out = NextResponse.next({ request: req });
   const path = req.nextUrl.pathname;
+  // Supabase returns failed OAuth state checks to the site root. Discard
+  // callback parameters without retrying a one-time code or changing sessions.
+  if (
+    req.method === "GET" &&
+    (path === "/" || path === "/auth/callback") &&
+    req.nextUrl.searchParams.get("error_code") === "bad_oauth_state"
+  ) {
+    return NextResponse.redirect(new URL("/login?error=oauth-state", req.url), {
+      status: 303,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
   const secure = ["/admin", "/family", "/onboarding", "/reset"].includes(path);
   let allowed = false,
     admin = false;

@@ -1,5 +1,14 @@
 export type Lang = "en" | "hi" | "kn";
 const words: Record<string, [string, string]> = {
+  "This sign-in link expired. You're already signed in.": [
+    "इस लिंक की अवधि समाप्त हो गई है। आप पहले से साइन इन हैं।",
+    "ಈ ಲಿಂಕ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ. ನೀವು ಈಗಾಗಲೇ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.",
+  ],
+  "This sign-in link expired. Start again below.": [
+    "इस लिंक की अवधि समाप्त हो गई है। नीचे फिर से साइन इन करें।",
+    "ಈ ಲಿಂಕ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ. ಕೆಳಗೆ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+  ],
+  "Continue to dashboard": ["डैशबोर्ड पर जाएँ", "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹೋಗಿ"],
   "Identify foods and adjust your portions.": [
     "भोजन पहचानें और मात्रा बदलें।",
     "ಆಹಾರ ಗುರುತಿಸಿ, ಪ್ರಮಾಣ ಬದಲಿಸಿ.",

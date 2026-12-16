@@ -36,6 +36,24 @@ test("accessibility home and scanner", async ({ page }) => {
     ).toEqual([]);
   }
 });
+test("expired OAuth state offers a clean retry without granting access", async ({
+  page,
+  request,
+}) => {
+  const query =
+    "?error_code=bad_oauth_state&error_description=untrusted&code=unused";
+  const res = await request.get("/auth/callback" + query, { maxRedirects: 0 });
+  expect(res.status()).toBe(303);
+  expect(res.headers()["cache-control"]).toContain("no-store");
+  await page.goto("/" + query);
+  await expect(page).toHaveURL(/\/login\?error=oauth-state$/);
+  await expect(
+    page.getByText("This sign-in link expired. Start again below."),
+  ).toBeVisible();
+  await expect(page.getByText("Continue to dashboard")).toHaveCount(0);
+  await page.goto("/family");
+  await expect(page).toHaveURL(/\/login$/);
+});
 test("route protection and malformed request boundaries", async ({
   request,
 }) => {

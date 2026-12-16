@@ -12,7 +12,7 @@ export const providers = {
   sms: process.env.NEXT_PUBLIC_PHONE_ENABLED === "true",
 };
 export function Auth({ mode }: { mode: string }) {
-  const { t } = useUI();
+  const { t, user, loading } = useUI();
   const {
     register,
     handleSubmit,
@@ -36,7 +36,7 @@ export function Auth({ mode }: { mode: string }) {
     const id = setTimeout(() => tick(wait - 1), 1000);
     return () => clearTimeout(id);
   }, [wait]);
-  const expired = useSearchParams().get("error") === "expired";
+  const callbackError = useSearchParams().get("error");
   const submit = handleSubmit(async (v) => {
     fail("");
     say("");
@@ -131,6 +131,20 @@ export function Auth({ mode }: { mode: string }) {
                   : "Sign in",
         )}
       </h1>
+      {callbackError === "oauth-state" && !loading && (
+        <div className="notice stack" role="status">
+          {user ? (
+            <>
+              {t("This sign-in link expired. You're already signed in.")}
+              <Link className="btn" href="/dashboard">
+                {t("Continue to dashboard")}
+              </Link>
+            </>
+          ) : (
+            t("This sign-in link expired. Start again below.")
+          )}
+        </div>
+      )}
       {signup && (
         <p>
           Accounts are for adults. A guardian can add child and teen profiles
@@ -271,7 +285,7 @@ export function Auth({ mode }: { mode: string }) {
           )}
         </>
       )}
-      {expired && (
+      {callbackError === "expired" && (
         <p role="alert">Link expired. Open a new link in this browser.</p>
       )}
       {error && <p role="alert">{error}</p>}
