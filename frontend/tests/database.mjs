@@ -1,5 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 const db = new PGlite();
 const a = crypto.randomUUID(),
@@ -13,8 +13,10 @@ await db.exec(`create role anon; create role authenticated; create role service_
  create function storage.foldername(text) returns text[] language sql as $$select string_to_array($1,'/')$$;
  grant usage on schema auth,storage to authenticated;grant select,delete on storage.objects to authenticated;`);
 for (const file of [
-  "migrations/202612160001_wellness.sql",
-  "migrations/202612160002_storage.sql",
+  ...readdirSync("../supabase/migrations")
+    .filter((file) => /^\d+_\w+\.sql$/.test(file))
+    .sort()
+    .map((file) => "migrations/" + file),
   ...(process.argv.includes("--seed") ? ["seed.sql"] : []),
 ])
   await db.exec(readFileSync("../supabase/" + file, "utf8"));
@@ -71,8 +73,24 @@ await asUser(a);
 await db.exec(
   `insert into family_memberships(family_id,member_id) values ('${child}','${b}')`,
 );
+await db.exec(
+  `insert into meal_logs(title,details,family_id) values ('Dinner','{"items":[{"name":"Rice","grams":130}]}','${child}')`,
+);
+await db.exec("delete from meal_items");
+assert.equal(await count("meal_items"), 3);
 await asUser(b);
 assert.equal(await count("hydration_logs"), 1);
+assert.equal(await count("meal_logs"), 1);
+assert.equal(await count("meal_items"), 1);
+await db.exec(
+  "update meal_logs set title='Lunch';delete from meal_items;delete from meal_logs;delete from family_memberships",
+);
+assert.equal(await count("family_memberships"), 1);
+assert.equal(
+  (await db.query("select title from meal_logs")).rows[0].title,
+  "Dinner",
+);
+assert.equal(await count("meal_items"), 1);
 await db.exec("delete from hydration_logs;delete from storage.objects");
 await asUser(a);
 assert.equal(await count("hydration_logs"), 1);
