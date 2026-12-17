@@ -65,9 +65,39 @@ export type Food = {
   polygon?: number[][];
   estimate?: boolean;
 };
+// Illustrative compositions in grams per 100 g finished portion. No ingredient
+// or quantity is inferred from a photo. Only report shared nutrient fields.
+const examples: Record<string, Record<string, number>> = {
+  "Dal (cooked lentils)": {"Lentils (boiled)": 65, Water: 27, Tomato: 5, "Sunflower oil": 3},
+  "Paneer curry": {Paneer: 45, Tomato: 30, Onion: 15, "Plain curd": 6, "Sunflower oil": 4},
+  "Kachumber salad": {Cucumber: 50, Tomato: 30, Onion: 20},
+  "Cucumber raita": {"Plain curd": 80, Cucumber: 20},
+  "Mixed vegetable (sabzi)": {Potato: 35, Cauliflower: 30, Carrot: 15, "Green peas": 15, "Sunflower oil": 5},
+  Chole: {"Chickpeas (boiled)": 65, Tomato: 20, Onion: 10, "Sunflower oil": 5},
+  "Vegetable pulao": {"Cooked rice": 75, Carrot: 10, "Green peas": 10, "Sunflower oil": 5},
+  Biryani: {"Cooked rice": 65, Potato: 12, Onion: 8, "Plain curd": 6, "Green peas": 4, "Butter oil": 5},
+};
+function reference(name: string, parts: Record<string, number>): Food {
+  const base = foods.find((f) => f.name === name);
+  const ingredients = Object.entries(parts).map(([ingredient, grams]) => {
+    const food = foods.find((f) => f.name === ingredient);
+    if (!food) throw new Error("Missing reference ingredient " + ingredient);
+    return {...food, grams};
+  });
+  const per100 = total(ingredients);
+  delete per100.sodium; // Added salt is unknown.
+  return {
+    name, grams: 100, category: "Example recipe", per100,
+    aliases: base?.aliases ?? [],
+    source: parts.Paneer ? "USDA + Dairy Valley Paneer label" : "USDA SR Legacy ingredients",
+    note: "Example per 100 g • " + ingredients.map(f => f.grams + " g " + f.name).join(", ") +
+      ". Adjust for your recipe. Added salt and cooking losses are unknown.",
+  };
+}
 export const catalogue: Food[] = [
-  ...foods,
-  ...Object.keys(regional).map((name) => ({
+  ...foods.filter(f => !Object.hasOwn(examples,f.name)),
+  ...Object.entries(examples).map(([name,parts]) => reference(name,parts)),
+  ...Object.keys(regional).filter(name => !Object.hasOwn(examples,name)).map((name) => ({
     name,
     aliases: name === "Bisi bele bath" ? ["bisibele bath"] : [],
     source: "Recipe needed",

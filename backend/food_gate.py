@@ -96,4 +96,19 @@ class FoodGate:
             suggestion = meals.predict(image, logits)
             if suggestion:
                 return suggestion
+        elif meals is not None and food > .06 and meals.scores(logits)[15] > .22:
+            # A full tray can look like tableware. Require independent food
+            # evidence from two regions before accepting this weaker gate.
+            suggestion = meals.predict(image,logits)
+            verified = 0
+            for item in (suggestion or {}).get("items",[]):
+                pts = item["polygon"]
+                if not pts:
+                    continue
+                z = self.features(image.crop(pts[0]+pts[2]))
+                p = np.exp(z-z.max())
+                if p[924:970].sum() > .35*p.sum():
+                    verified += 1
+                if verified >= 2:
+                    return suggestion
         return {} if food > 0.7 or (food > 0.2 and 924 <= probs.argmax() < 970) else None

@@ -2489,18 +2489,16 @@
       "paneer",
       "पनीर"
     ],
-    "ref": "paneer",
-    "source": "Project estimate",
-    "note": "IFCT-style project subset. Recipe dependent, no original row citation.",
+    "ref": "390095103",
+    "source": "Dairy Valley Paneer label",
+    "note": "Reference for plain paneer. Milk fat and brand can change these values.",
     "per100": {
-      "kcal": 296,
-      "protein": 18.3,
-      "carbs": 3.4,
-      "fat": 22.8,
-      "fibre": 0,
-      "sugar": 3.4,
-      "sodium": 22,
-      "saturated": 14.0
+      "kcal": 262,
+      "protein": 17,
+      "carbs": 2.5,
+      "fat": 20.1,
+      "sugar": 0.5,
+      "saturated": 13.1
     },
     "category": "Regional food",
     "grams": 100

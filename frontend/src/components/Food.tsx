@@ -62,6 +62,8 @@ function Source({ food: f }: { food: Food }) {
   const url =
     f.source === "USDA SR Legacy"
       ? "https://fdc.nal.usda.gov/food-details/" + f.ref + "/nutrients"
+      : f.source.includes("Dairy Valley Paneer label")
+        ? "https://www.tesco.com/shop/en-GB/products/390095103"
       : f.source.startsWith("Open Food Facts")
         ? "https://world.openfoodfacts.org/product/" + f.ref
         : "";
@@ -385,6 +387,31 @@ export function Explore() {
     </>
   );
 }
+function DishSummary({ items }: { items: Food[] }) {
+  const { calories } = useStore(), { t } = useUI();
+  return (
+    <section className="card stack tight">
+      <h2>{t("Nutrition by dish")}</h2>
+      {items.map((food, i) => {
+        const values = total([food]);
+        return (
+          <a key={i} href={"#dish-" + i} className="stack tight border-b py-3">
+            <span className="between">
+              <strong>{i+1}. {food.name}</strong>
+              <span>{show(food.grams)} g</span>
+            </span>
+            {values.protein == null ? <span>{t("Correct food")} →</span> :
+              <small>
+                {calories && <b>{show(values.kcal)} kcal · </b>}
+                {t(names.protein)} {show(values.protein)} g · {t(names.carbs)} {show(values.carbs)} g · {t(names.fat)} {show(values.fat)} g
+              </small>}
+          </a>
+        );
+      })}
+    </section>
+  );
+}
+
 export function Results() {
   const { draft, setDraft, save, busy, retain, message, profile } = useStore(),
     { p, t } = useUI(),
@@ -488,10 +515,21 @@ export function Results() {
       <div className="split results">
         <div className="stack">
           <Picture />
-          {plate?.model === "NutriLens Indian Meals v1" && (
+          {plate?.model === "NutriLens Thali v2" && items.length > 0 && <DishSummary items={items} />}
+          {plate?.model.startsWith("NutriLens ") && (
             <p className="notice">
               {t("Check each suggested dish. Choose the closest match, remove duplicates and add anything missing.")}
             </p>
+          )}
+          {plate?.model === "NutriLens Thali v2" && (
+            <section className="card stack tight">
+              <h2>{t("Add a missed dish")}</h2>
+              <div className="row">
+                {["Cooked rice", "Dal", "Roti", "Paneer curry", "Plain curd", "Mixed vegetable (sabzi)", "Kachumber salad"].map(dish =>
+                  <button type="button" key={dish} className="chip" onClick={() => update([...items, lookup(dish)])}>+ {dish}</button>
+                )}
+              </div>
+            </section>
           )}
           <section className="card stack">
             <h2>{t("Meal total")}</h2>
@@ -537,7 +575,7 @@ export function Results() {
             </p>
           )}
           {items.map((f, i) => (
-            <section className="card stack tight" key={i + "-" + f.name}>
+            <section id={"dish-" + i} className="card stack tight scroll-mt-20" key={i + "-" + f.name}>
               <div className="between">
                 <h3>
                   {i + 1}. {f.name}
@@ -578,6 +616,9 @@ export function Results() {
                     )}
                   </p>
                 </div>
+              )}
+              {f.name === "Curry" && !f.per100.kcal && (
+                <p className="notice">{t("Choose the curry below to calculate nutrition.")}</p>
               )}
               {f.alternatives?.length ? (
                 <div className="row">

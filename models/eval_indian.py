@@ -79,7 +79,9 @@ def multi():
                     continue
                 box = np.r_[pts.min(0),pts.max(0)]/[w,h,w,h]
                 name = item["name"]
-                cat = GROUP.index(name) if name in GROUP else {"rice":3,"roti":1}.get(name,-1)
+                cat = GROUP.index(name) if name in GROUP else {
+                    "rice":3,"roti":1,"Roti":1,"Naan":1,"Dal":2,"Paneer curry":2,
+                    "Cooked rice":3,"Biryani":3,"Kachumber salad":4}.get(name,-1)
                 for i,(cls,target) in enumerate(unmatched):
                     inter = np.maximum(0,np.minimum(box[2:],target[2:])-np.maximum(box[:2],target[:2])).prod()
                     union = (box[2:]-box[:2]).prod()+(target[2:]-target[:2]).prod()-inter

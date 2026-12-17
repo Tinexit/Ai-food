@@ -26,7 +26,7 @@ logger = logging.getLogger("nutrilens")
 async def lifespan(app: FastAPI):
     prepare_models(settings.models_dir, bool(os.getenv("VERCEL")))
     app.state.gate = FoodGate(settings.models_dir)
-    app.state.meals = IndianMeals()
+    app.state.meals = IndianMeals(app.state.gate.features)
     app.state.registry = ModelRegistry(settings)
     app.state.lock = asyncio.Lock()  # Torch hooks must never overlap between requests.
     path = settings.models_dir / "defect.onnx"
@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="NutriLens AI", version="2.1", lifespan=lifespan)
+app = FastAPI(title="NutriLens AI", version="2.2", lifespan=lifespan)
 
 
 def failure(code, message, status):

@@ -1,4 +1,38 @@
-# NutriLens Indian Meals v1
+# NutriLens Thali v2
+
+API 2.2 adds a ten-class classifier for individual crops. Run the v1 training
+steps below, then run `python models/train_thali.py`. Package `backend/thali.npz`
+alongside both v1 artifacts. It uses frozen MobileNet features, reviewed
+curd-like regions, plate annotations and single-dish training photos.
+The detector considers two scales. A second search checks uncovered regions
+for rice and flatbread. A light-block check supplements the paneer classifier.
+No visual test establishes a dish's ingredients or dietary compatibility.
+
+Run `python models/check_thalis.py --fetch` and then
+`python models/check_thalis.py` from the repository root with the ML environment.
+The script lists the filenames on Wikimedia Commons. Source pages, credits
+and licenses are available at https://commons.wikimedia.org/wiki/File: followed
+by each filename. Photos remain in ignored local data. No customer photos
+were used. These 20 development photos informed tuning. Sixteen returned
+multiple regions and four were rejected, including a plate with a false face
+detection. This measures response coverage only. We observed papad mistaken
+for roti, a missed paneer dish and confusion among gravies. A chicken curry
+originally labeled paneer now remains unspecified.
+
+On the same 12 annotated multi-item examples described below, 18 of 56
+eligible broad-class regions matched at IoU ≥ 0.5, up from 13. Seven plates
+had at least two matches, up from six. This comparison groups paneer curry
+and dal under curry. It cannot establish accuracy for specific recipes.
+Numbers from a development set are not estimates of accuracy on new phone photos.
+
+The review screen shows a 100 g reference until the user changes a portion.
+Rice, roti and curd use the existing USDA catalog. Plain paneer uses the
+[Dairy Valley nutrition panel](https://www.tesco.com/shop/en-GB/products/390095103).
+Dal, paneer curry, sabzi, salad, raita, chole, vegetable pulao and biryani
+use illustrative ingredient weights in frontend/src/lib/nutrition.ts.
+Unknown curry needs user selection. Unknown nutrients propagate to meal totals.
+
+## Archived baseline — Indian Meals v1
 
 The 2.1 inference service uses only local model weights for meal scans. The browser sends the photo through the existing application API. The inference service screens faces, fruit and non-food first. The separate freshness path is unchanged.
 

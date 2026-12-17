@@ -20,6 +20,26 @@ test("USDA source and portions stay attached", () => {
     71,
   );
 });
+test("thali portions and recipe assumptions remain independent", () => {
+  const dishes = ["Cooked rice","Dal","Roti","Paneer curry","Plain curd","Kachumber salad"];
+  const items = matchPlate(plate.parse({
+    version:"2.2", model:"NutriLens Thali v2", width:900, height:700, quality:{},
+    items:dishes.map(name => ({name,polygon:[],alternatives:[]})),
+  }));
+  for (const item of items) {
+    for (const key of ["kcal","protein","carbs","fat"]) expect(item.per100[key]).toBeGreaterThan(0);
+  }
+  const before = total(items);
+  items[0].grams = 150;
+  expect(total(items).kcal).toBeCloseTo(before.kcal!+65);
+  expect(items[3].note).toContain("45 g Paneer");
+  expect(items[3].per100.sodium).toBeUndefined();
+  expect(total([...items,lookup("Curry")]).kcal).toBeUndefined();
+  expect(lookup("Paneer").per100.kcal).toBe(262);
+  for (const entry of catalogue.filter(f => f.category === "Example recipe")) {
+    for (const key of ["kcal","protein","carbs","fat"]) expect(entry.per100[key]).toBeGreaterThan(0);
+  }
+});
 test("unknowns propagate and actual zero survives", () => {
   expect(lookup("Bisi bele bath").source).toBe("Recipe needed");
   expect(total([lookup("apple"), lookup("new dish")]).kcal).toBeUndefined();

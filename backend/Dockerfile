@@ -5,7 +5,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm 
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/*.py ./
-COPY backend/indian.npz backend/plates.onnx ./
+COPY backend/indian.npz backend/plates.onnx backend/thali.npz ./
 RUN python -c "from food_gate import prepare_models; prepare_models('/app/models/weights')"
 COPY models/weights/stage1_seg.onnx models/weights/stage2_freshness.onnx models/weights/model_metadata.json /app/models/weights/
 RUN useradd --create-home --uid 10001 lens

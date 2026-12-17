@@ -3,6 +3,21 @@ from PIL import Image
 from indian import IndianMeals
 
 
+def test_similar_bowls_do_not_double_count_paneer():
+    items = [{"name":"Paneer curry","_rank":s,"polygon":[[i,i]]}
+             for i,s in enumerate([.32,.64])]
+    result = IndianMeals.reconcile(items)
+    assert result[0]["polygon"] == [[1,1]]
+    assert [r["name"] for r in result] == ["Paneer curry","Curry"]
+    assert "Paneer curry" in result[1]["alternatives"]
+    assert all("_rank" not in item for item in result)
+
+
+def test_crop_labels_match_dish_names():
+    assert [IndianMeals.item(i,[0,0,120,120])["name"] for i in (1,2,4,5,6)] == [
+        "Roti","Cooked rice","Dal","Paneer curry","Plain curd"]
+
+
 def test_plate_regions_are_clipped_and_deduplicated(monkeypatch):
     model = IndianMeals()
     class Detector:
