@@ -1,0 +1,29 @@
+# NutriLens Indian Meals v1
+
+The 2.1 inference service uses only local model weights for meal scans. The browser sends the photo through the existing application API. The inference service screens faces, fruit and non-food first. The separate freshness path is unchanged.
+
+## Training and reproduction
+
+Use Python 3.13, the backend test requirements, PyArrow, ONNX and CPU PyTorch. Run from the repository root. Keep the training photos outside Git.
+
+1. Place the three original Parquet files from [Indian foods dataset](https://huggingface.co/datasets/bharat-raghunathan/indian-foods-dataset) (dataset card declares CC0) in `datasets/raw`. Keep their original names.
+2. Put the 377 JPGs and matching TXT labels from [SohlHealth multi-dish dataset](https://huggingface.co/datasets/SohlHealth/sohl-multidish-yolo-dataset) (dataset card declares MIT) together in `datasets/sohl`. Keep the full filenames. Do not use the published numeric class list without checking the boxes. The order differs from the annotated crops. The four categories scored here use 2 for bread, 3 for curry, 10 for rice and 11 for salad. Labels include noise.
+3. Use the MobileNetV2 and YuNet weights pinned in `backend/food_gate.py`. Run `python models/train_indian.py` and `python models/train_plates.py`. The first command caches logits alongside the Parquet files. Use fresh caches if the source or preprocessing changes. Rerunning training replaces the two generated backend weights.
+4. Run `python models/eval_indian.py` and `python models/eval_indian.py --second`. These run local inference only. Include both `backend/indian.npz` and `backend/plates.onnx` in every inference deployment.
+
+The ridge head uses centered, normalized MobileNetV2 outputs from 3,293 unique single-dish images plus 314 plate views. The plate head uses frozen MobileNetV2 layers and learns center positions, offsets, sizes and broad categories. The model averages original and flipped predictions and suppresses overlapping boxes. The original segmentation model remains available when neither new head can resolve a dish. No calibrated probabilities or weights are available from the new heads. The review screen keeps alternatives and serving sizes editable.
+
+## Checks for the deployed weights
+
+| Check | Earlier scanner | Version 2.1 |
+| --- | ---: | ---: |
+| First name correct, first 5 eligible photos per class | 0/75 | 59/75 |
+| First name correct, next 5 per class | 0/75 | 57/75 |
+| Broad category and box overlap of at least 0.5 IoU | 0/56 | 13/56 |
+| Plates with at least two matched regions | 0/12 | 6/12 |
+
+The baseline used the same quality checks and original six-class detector. Most names on the single-dish benchmark were outside its vocabulary. Missed and rejected photos count as misses. The isolated classifier ranked the correct dish first in 687 of 751 photos when restricted to the 15 known dishes. Full scanner results include screening, plate routing and abstentions.
+
+Exact image duplicates are excluded by SHA-256 for single dishes. Visually similar pictures may remain. Plate filenames are grouped before the .rf. suffix so transformations stay in one split. Of 63 reserved variants, one per family was considered and 12 photos had two or more eligible boxes. Category and location must both match, with each reference box matched at most once. The first single-dish sample and plate checks informed threshold choices. Only the second single-dish sample was run separately after deployment. These are development measurements, not a population accuracy estimate. Side dishes, overlapping bowls and angled photos are particularly unreliable.
+
+Live checks used three public dataset examples and two Commons photos, [Indian homemade thali](https://commons.wikimedia.org/wiki/File:Indian_homemade_thali.jpg) and [Thali with chapati and rice on leaf](https://commons.wikimedia.org/wiki/File:Thali_with_chapati_and_rice_on_leaf,_Hampi_2025.jpg). The production API returned multiple regions on both. No customer images were used for training.

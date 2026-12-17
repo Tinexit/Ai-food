@@ -314,7 +314,7 @@ export function Scanner({ mode }: { mode: "meal" | "freshness" | "label" }) {
                   {label
                     ? "Capture a flat, readable per-100 g label. Confirm every number before saving."
                     : t(
-                        "Photograph the whole plate in good light. The local model looks for rice, roti, dal, egg, tomato and vegetables. Review every suggestion.",
+                        "For a thali, photograph the whole plate from above. For one dish, fill the frame with it. Check every suggestion.",
                       )}
                 </p>
                 {cloud ? (

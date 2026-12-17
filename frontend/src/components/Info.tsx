@@ -49,7 +49,12 @@ export function Info({ help = false }: { help?: boolean }) {
             <h2>What the models see</h2>
             <p>
               The original FoodSense AI research separates plate segmentation
-              from produce inspection. YOLOv8n-seg uses six labels at 320
+              from produce inspection. Indian Meals v1 uses MobileNetV2 features
+              to suggest 15 single dishes or mark broad categories on a thali.
+              On a small development check with real photos, the first suggestion
+              matched 59 of 75 single dishes. At least two regions matched both
+              category and location on 6 of 12 plates. Side dishes can be missed
+              or counted twice. The fallback YOLOv8n-seg uses six labels at 320
               pixels. On the Rasoi split, mask mAP at 0.5 IoU was 0.3059. Rice,
               roti and dal are particularly unreliable. Outlines approximate
               detected masks. No model here can weigh a plate accurately from a

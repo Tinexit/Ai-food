@@ -1,6 +1,8 @@
 **
 !backend/
 !backend/*.py
+!backend/plates.onnx
+!backend/indian.npz
 !backend/requirements.txt
 !models/
 !models/weights/

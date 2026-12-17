@@ -14,6 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from config import settings
 from food_gate import FoodGate, prepare_models
+from indian import IndianMeals
 from image_utils import ImageDecodeError, load_image, assess_quality
 from inference import ModelRegistry, Stage1Segmenter, PipelineError, FoodInspectionPipeline
 from recognition import LocalDetector, VisionProvider, inspect_produce
@@ -25,6 +26,7 @@ logger = logging.getLogger("nutrilens")
 async def lifespan(app: FastAPI):
     prepare_models(settings.models_dir, bool(os.getenv("VERCEL")))
     app.state.gate = FoodGate(settings.models_dir)
+    app.state.meals = IndianMeals()
     app.state.registry = ModelRegistry(settings)
     app.state.lock = asyncio.Lock()  # Torch hooks must never overlap between requests.
     path = settings.models_dir / "defect.onnx"
@@ -32,7 +34,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="NutriLens AI", version="2.0", lifespan=lifespan)
+app = FastAPI(title="NutriLens AI", version="2.1", lifespan=lifespan)
 
 
 def failure(code, message, status):
@@ -74,7 +76,9 @@ def analyze(raw, mode, produce, provider):
     registry = app.state.registry
     if not quality.acceptable:
         raise FoodInspectionPipeline(registry)._quality_error(quality)
-    screened = {} if mode == "label" else app.state.gate.screen(image, produce if mode == "freshness" else None)
+    screened = {} if mode == "label" else app.state.gate.screen(
+        image, produce if mode == "freshness" else None,
+        app.state.meals if mode == "meal" and provider == "local" else None)
     if screened is None:
         return failure("no_food_detected", "Please upload a clear photo of food without faces or unrelated objects.", 422)
     if mode == "freshness":

@@ -488,6 +488,11 @@ export function Results() {
       <div className="split results">
         <div className="stack">
           <Picture />
+          {plate?.model === "NutriLens Indian Meals v1" && (
+            <p className="notice">
+              {t("Check each suggested dish. Choose the closest match, remove duplicates and add anything missing.")}
+            </p>
+          )}
           <section className="card stack">
             <h2>{t("Meal total")}</h2>
             <Nutrients items={items} />

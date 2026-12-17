@@ -56,17 +56,20 @@ class FoodGate:
         self.face, self.object = [ort.InferenceSession(str(directory / name), opt,
                                  providers=["CPUExecutionProvider"]) for name in (FACE, MOBILE)]
 
-    def screen(self, image, produce=None):
+    def features(self, image):
+        crop = ImageOps.fit(image.convert("RGB"), (224,224), Image.Resampling.BILINEAR)
+        rgb = np.asarray(crop) / 255
+        x = ((rgb - [0.485,0.456,0.406]) / [0.229,0.224,0.225]).astype("float32")
+        return self.object.run(None, {"data": x.transpose(2,0,1)[None]})[0].flatten()
+
+    def screen(self, image, produce=None, meals=None):
         square = ImageOps.pad(image.convert("RGB"), (640, 640), Image.Resampling.BILINEAR)
         bgr = np.asarray(square, dtype=np.float32)[:, :, ::-1]
         scores = self.face.run(["cls_8","cls_16","cls_32","obj_8","obj_16","obj_32"],
                                {"input": bgr.transpose(2,0,1)[None]})
         if any(np.max(a * b) > 0.75 ** 2 for a, b in zip(scores[:3], scores[3:])):
             return None
-        crop = ImageOps.fit(image.convert("RGB"), (224,224), Image.Resampling.BILINEAR)
-        rgb = np.asarray(crop) / 255
-        x = ((rgb - [0.485,0.456,0.406]) / [0.229,0.224,0.225]).astype("float32")
-        logits = self.object.run(None, {"data": x.transpose(2,0,1)[None]})[0].flatten()
+        logits = self.features(image)
         probs = np.exp(logits - logits.max())
         probs /= probs.sum()
         # ImageNet food, fruit, produce, drinks and tableware classes.
@@ -89,4 +92,8 @@ class FoodGate:
                 "alternatives": [names[i] for i in suggestions if not specific or i != best][:3],
             }]}
         food = probs[924:970].sum() + probs[[809,659,813,899,879,504,441]].sum()
+        if meals is not None and food > .20:
+            suggestion = meals.predict(image, logits)
+            if suggestion:
+                return suggestion
         return {} if food > 0.7 or (food > 0.2 and 924 <= probs.argmax() < 970) else None
