@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from config import settings
+from food_gate import FoodGate, prepare_models
 from image_utils import ImageDecodeError, load_image, assess_quality
 from inference import ModelRegistry, Stage1Segmenter, PipelineError, FoodInspectionPipeline
 from recognition import LocalDetector, VisionProvider, inspect_produce
@@ -22,6 +23,8 @@ logger = logging.getLogger("nutrilens")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    prepare_models(settings.models_dir, bool(os.getenv("VERCEL")))
+    app.state.gate = FoodGate(settings.models_dir)
     app.state.registry = ModelRegistry(settings)
     app.state.lock = asyncio.Lock()  # Torch hooks must never overlap between requests.
     path = settings.models_dir / "defect.onnx"
@@ -38,7 +41,7 @@ def failure(code, message, status):
 
 @app.middleware("http")
 async def authenticate(request: Request, call_next):
-    if request.url.path == "/api/predict":
+    if request.method == "POST":
         secret = os.getenv("INFERENCE_SECRET")
         if not secret or not hmac.compare_digest(request.headers.get("authorization", ""), "Bearer " + secret):
             return failure("unauthorized", "Service authentication required.", 401)
@@ -71,6 +74,9 @@ def analyze(raw, mode, produce, provider):
     registry = app.state.registry
     if not quality.acceptable:
         raise FoodInspectionPipeline(registry)._quality_error(quality)
+    screened = {} if mode == "label" else app.state.gate.screen(image, produce if mode == "freshness" else None)
+    if screened is None:
+        return failure("no_food_detected", "Please upload a clear photo of food without faces or unrelated objects.", 422)
     if mode == "freshness":
         if not produce:
             return failure("unsupported_food", "Choose the raw fruit you photographed.", 422)
@@ -80,9 +86,9 @@ def analyze(raw, mode, produce, provider):
     elif mode == "label":
         return failure("unconfigured", "Label reading requires the optional vision provider.", 503)
     else:
-        result = LocalDetector(registry.stage1).predict(image, mode)
+        result = screened or LocalDetector(registry.stage1).predict(image, mode)
     if not result.get("items") and not result.get("label"):
-        return failure("no_food_detected", "No clear match. Retake the photo or add food manually.", 422)
+        return failure("no_food_detected", "Please upload a clearer food photo or add the food manually.", 422)
     return {**result, "width": image.width, "height": image.height,
             "quality": quality.model_dump(), "version": app.version}
 

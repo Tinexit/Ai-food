@@ -1,5 +1,9 @@
 export type Lang = "en" | "hi" | "kn";
 const words: Record<string, [string, string]> = {
+  "Please upload a clear photo of food. Keep faces and other objects out of the frame.": [
+    "कृपया खाने की साफ़ फ़ोटो अपलोड करें। चेहरे और दूसरी चीज़ें फ़ोटो में न रखें।",
+    "ದಯವಿಟ್ಟು ಆಹಾರದ ಸ್ಪಷ್ಟ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಮುಖಗಳು ಮತ್ತು ಇತರ ವಸ್ತುಗಳು ಚಿತ್ರದಲ್ಲಿ ಕಾಣದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+  ],
   "This sign-in link expired. You're already signed in.": [
     "इस लिंक की अवधि समाप्त हो गई है। आप पहले से साइन इन हैं।",
     "ಈ ಲಿಂಕ್‌ನ ಅವಧಿ ಮುಗಿದಿದೆ. ನೀವು ಈಗಾಗಲೇ ಸೈನ್ ಇನ್ ಆಗಿದ್ದೀರಿ.",

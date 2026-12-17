@@ -37,6 +37,7 @@ node_modules/
 Thumbs.db
 
 .pytest_cache/
+pytest-cache-files-*/
 frontend/test-results/
 frontend/playwright-report/
 frontend/coverage/

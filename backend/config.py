@@ -50,7 +50,7 @@ class Settings:
     # Model artifacts -----------------------------------------------------
     models_dir: Path = field(
         default_factory=lambda: Path(
-            os.getenv("MODELS_DIR", str(BASE_DIR / "models" / "weights"))
+            os.getenv("MODELS_DIR", "/tmp/nutrilens" if os.getenv("VERCEL") else str(BASE_DIR / "models" / "weights"))
         )
     )
     stage1_onnx: Path = field(init=False)

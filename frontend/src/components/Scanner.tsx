@@ -97,6 +97,10 @@ export function Scanner({ mode }: { mode: "meal" | "freshness" | "label" }) {
       });
       const data = await response.json();
       if (!response.ok) {
+        if (data.code === "no_food_detected") {
+          fail(t("Please upload a clear photo of food. Keep faces and other objects out of the frame."));
+          return;
+        }
         fail(
           (p.lang === "hi" && data.message_hi) ||
             data.message ||

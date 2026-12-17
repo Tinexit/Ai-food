@@ -1,5 +1,13 @@
 # Running and releasing NutriLens
 
+## Public Vercel deployment
+
+The web project is `nutrilens-ai-tinexit` (Next.js, frontend directory). The scanner is `nutrilens-inference-tinexit` (FastAPI, backend directory, Python 3.13). These are direct source deployments. A Git commit alone does not update either site. Use the same high-entropy production INFERENCE_SECRET on both servers. Never use a public variable for it. The web server needs APP_ORIGIN set to its canonical HTTPS origin and AI_INFERENCE_URL to the scanner origin. Keep photo storage opt-in. SUPABASE_SECRET_KEY belongs only on the web server.
+
+The public app shares the Supabase project originally named nutrilens-dev. Do not run disposable fixtures or initial migrations on it. Use a separate empty project for future test runs. Preserve the production site URL and both public callback entries when changing provider settings. The local provisioning script intentionally rejects a production site URL.
+
+On Vercel, the scanner loads checksum-verified model files into temporary storage on cold starts. Outbound access to the model hosts is required. The first request can take longer. For offline deployment supply the models in advance. The auxiliary checks use [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) for face presence and [MobileNetV2](https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet) for broad ImageNet categories. Preserve their licenses when redistributing the weights. No face identity matching is performed. The thresholds are heuristics. Photos of unfamiliar dishes can be rejected and some non-food objects can pass. Fruit category confidence does not identify a variety. Inspect results and correct the food and portion before logging.
+
 ## Local environments and secrets
 
 Use [the quick start](../README.md) first. The only locally generated credential is a random shared inference secret. Keep both local files out of Git, logs, issue descriptions, screenshots and container layers. Rotate by replacing both values together and restarting both services. Use different secrets in each deployment. The server does not load a dotenv file without the uvicorn --env-file argument. Install python-dotenv if your uvicorn environment does not include it.

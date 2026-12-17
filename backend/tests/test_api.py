@@ -38,6 +38,16 @@ def test_produce_only(client,sample_image_bytes):
     assert "confidence" not in item
 
 
+@pytest.mark.parametrize("query", ["?mode=meal", "?mode=freshness&produce=apple"])
+def test_non_food_cannot_be_logged_as_a_detection(client,query):
+    landscape = Path(__file__).resolve().parents[2] / "frontend/public/valley.webp"
+    response = photo(client, landscape.read_bytes(), query, mime="image/webp")
+    assert response.status_code == 422
+    assert response.json()["code"] == "no_food_detected"
+    assert "photo of food" in response.json()["message"]
+    assert "items" not in response.json()
+
+
 def test_real_multi_item_onnx(client):
     root = Path(__file__).resolve().parents[2]
     plates = sorted((root/"datasets/rasoi-dataset/images/val").glob("*.jpg"))
